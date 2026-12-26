@@ -1,7 +1,7 @@
 <p align="center"><img src="emulator/media/wasp_chopper_graffiti.gif" alt="Das WASP CHOPPER Graffiti von DJ Poloch 23" width="520"></p>
 
 <h1 align="center">WASP CHOPPER</h1>
-<p align="center"><b>Firmware für das M-VAVE FM-1 von DJ Poloch 23 · Beta Release 0.9.3.0</b><br>
+<p align="center"><b>Firmware für das M-VAVE FM-1 von DJ Poloch 23 · Beta Release 0.9.4.0</b><br>
 Hardcore-Kicks, gechoppte Breaks und deine eigenen Vocals im Takt.<br>
 <b>Bang Corrupt Music. Make Firmware Not War.</b><br>
 Basiert auf <a href="https://github.com/FLEXOR-R/loaf-breaker">LOAF BREAKER</a> von FLEXOR.</p>
@@ -43,6 +43,13 @@ Basiert auf <a href="https://github.com/FLEXOR-R/loaf-breaker">LOAF BREAKER</a> 
 ## Update News
 
 WASP CHOPPER ist in der **Beta**. Der Knopf „WASP-Firmware laden (neueste)“ im Flasher holt immer die aktuelle Version.
+
+### 0.9.4.0 Beta (26. Dezember 2026)
+
+- **SCRATCH:** VNL halten und K1 ganz nach rechts drehen, schon wird der laufende Slice im Takt gescratcht. K3 wählt die Bewegung (BABY, CHIRP, TRANS, CUT), K4 das Tempo. Bei HAND drehst du die Platte selbst mit ALGORITHM. Nach dem Loslassen ist der Break wieder auf dem Beat.
+- **STRETCH:** HLF halten und K1 weiter nach links drehen: 1/8, 1/16 oder 1/32. Der Klang bleibt fast stehen, die Tonhöhe bleibt.
+- **Beides auch auf der Stimme:** Auf VOICE machen VNL und HLF dasselbe mit deinen Vocals.
+- **KEEP PITCH:** Der Break behält seine Tonhöhe in jedem Tempo. Einschalten auf SOUNDS › BREAK mit K1 PITCH, ab Werk bleibt es wie bisher.
 
 ### 0.9.3.0 Beta (25. Dezember 2026)
 
@@ -234,7 +241,7 @@ passiert ist und welche Version auf dem Startbild steht.
 
 **Auf der VOICE-Seite:** K1 GATE (Slices kürzen), K2 PITCH (−12 bis +12 Halbtöne), K3 MODE (CHOP, KEYS, FREE),
 K4 LEVEL. Mit PLAY läuft die Stimme im Takt mit. Eine gehaltene Taste wiederholt ihren Slice. Die schwarzen Tasten
-spielen hier ihre Effekte auf der Stimme statt auf dem Break: Rolls (R8, R16, R32), REV, FRZ, HLF, VNL (Bandstopp),
+spielen hier ihre Effekte auf der Stimme statt auf dem Break: Rolls (R8, R16, R32), REV, FRZ, HLF, VNL (Bandstopp und Scratch),
 GAT, RND, FLT und DUB. Der Break läuft dabei unverändert weiter.
 
 **Slices schneiden:** im Stopp eine weiße Taste halten, K1 START, K2 END, K3 FINE, K4 BACK.

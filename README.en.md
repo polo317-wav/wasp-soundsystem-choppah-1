@@ -1,7 +1,7 @@
 <p align="center"><img src="emulator/media/wasp_chopper_graffiti.gif" alt="The WASP CHOPPER graffiti by DJ Poloch 23" width="520"></p>
 
 <h1 align="center">WASP CHOPPER</h1>
-<p align="center"><b>Firmware for the M-VAVE FM-1 by DJ Poloch 23 · Beta release 0.9.3.0</b><br>
+<p align="center"><b>Firmware for the M-VAVE FM-1 by DJ Poloch 23 · Beta release 0.9.4.0</b><br>
 Hardcore kicks, chopped breaks and your own vocals on the beat.<br>
 <b>Bang Corrupt Music. Make Firmware Not War.</b><br>
 Based on <a href="https://github.com/FLEXOR-R/loaf-breaker">LOAF BREAKER</a> by FLEXOR.</p>
@@ -43,6 +43,13 @@ Based on <a href="https://github.com/FLEXOR-R/loaf-breaker">LOAF BREAKER</a> by 
 ## Update News
 
 WASP CHOPPER is in **beta**. The flasher's button "Load the WASP firmware (latest)" always fetches the current version.
+
+### 0.9.4.0 Beta (26 December 2026)
+
+- **SCRATCH:** hold VNL and turn K1 all the way right, and the slice playing is scratched in time. K3 picks the move (BABY, CHIRP, TRANS, CUT), K4 the speed. With HAND you turn the record yourself, with ALGORITHM. Let go, and the break is back on the beat.
+- **STRETCH:** hold HLF and turn K1 further left: 1/8, 1/16 or 1/32. The sound all but stands still, its pitch stays.
+- **Both on the voice too:** on VOICE, VNL and HLF do the same to your vocals.
+- **KEEP PITCH:** the break keeps its pitch at any tempo. Switch it on at SOUNDS › BREAK with K1 PITCH; from the factory all stays as it was.
 
 ### 0.9.3.0 Beta (25 December 2026)
 
@@ -229,7 +236,7 @@ start screen.
 
 **On the VOICE page:** K1 GATE (shorten slices), K2 PITCH (−12 to +12 semitones), K3 MODE (CHOP, KEYS, FREE), K4 LEVEL.
 With PLAY the voice runs on the beat. A key held repeats its slice. The black keys play their effects on the voice here
-instead of the break: rolls (R8, R16, R32), REV, FRZ, HLF, VNL (tape stop), GAT, RND, FLT and DUB. The break plays on
+instead of the break: rolls (R8, R16, R32), REV, FRZ, HLF, VNL (tape stop and scratch), GAT, RND, FLT and DUB. The break plays on
 unchanged.
 
 **Cut slices:** stopped, hold a white key: K1 START, K2 END, K3 FINE, K4 BACK.
