@@ -47,12 +47,17 @@ typedef struct {
     uint8_t on;
 } vg_t;
 typedef struct {
+    float f1, f2;                        /* (WASP) the FILTER's state */
+    float ch;                            /* (WASP) CRUSH: the sample held, */
+    uint32_t cn;                         /* the samples it is held for still */
+} vo_t;
+typedef struct {
     uint32_t gen, end;                   /* where the slice stops */
-    int32_t k;
     int32_t left;                        /* the GATE: samples before it closes, -1 open */
     float g, gt, gd;                     /* the gain, its target and step */
     uint8_t on, gran;                    /* stretched by grains (else h[0] alone reads it, at the pitch's speed) */
     uint8_t rev;                         /* (WASP) REVERSE: read backwards from rpos down to rlo */
+    int8_t k;                            /* (its slice; bytes where they do: the RAM is full) */
     vg_t h[2];
     uint32_t sat, hc;                    /* the scout: its next sample, the samples since the last grain began */
     int32_t spred, sidx, slast;
@@ -60,22 +65,20 @@ typedef struct {
     float rpos;                          /* (backwards) where it reads */
     uint32_t rlo;                        /* (backwards) where it stops */
     float amp, pm;                       /* (WASP) its own level (a roll's repeat) and pitch (RANDOM, FREEZE) */
-    float f1, f2;                        /* (WASP) its FILTER's state */
-    float ch;                            /* (WASP) CRUSH: the sample held, */
-    uint32_t cn;                         /* the samples it is held for still */
+    vo_t o;                              /* (WASP) its way out: v_out */
 } vv_t;
 static vv_t vv[2];
 static uint32_t vv_last;                 /* the voice begun last */
-static volatile int32_t q_key = -1, q_up = -1;   /* a press waiting for the render (slice), its count; a release */
+static volatile int8_t q_key = -1, q_up = -1;   /* a press waiting for the render (slice), its count; a release */
 static volatile uint32_t q_n, q_up_n;
 static uint32_t r_n, r_up_n;
 static volatile float p_lvl = 0.8f, p_ratio = 1.0f, p_gate = 1.0f;
 static volatile uint32_t p_mode;
-static volatile int32_t s_slice = -1;
+static volatile int8_t s_slice = -1;
 static volatile float s_pos;
 static float r_rs = 1.0f, r_rp = 1.0f;   /* the render's: the scout's and the grains' speeds (the voice's samples a sample) */
 /* the render's own: the key held (-1 none), waiting for the next 16th (pend), the 16ths since it began; the clock */
-static int32_t r_key = -1, r_pend = -1;
+static int8_t r_key = -1, r_pend = -1;
 /* (23 Dec 2026, DJ Poloch 23: "die Vocal samples noch lauter": every voice brought to one loudness as it is
  * set, 4 to 10 dB up, a quiet one more; what goes over VOX_KNEE is bent softly under 1 (vox_render), never cut) */
 #define VOX_LOUD 0.355f                  /* (the RMS aimed at, full scale 1: -9 dB) */
@@ -92,7 +95,7 @@ static const uint8_t *volatile p_ln;
 static volatile uint8_t p_lgen, p_rec, e_w, e_r;
 static volatile uint8_t e_q[8][2];
 static uint8_t r_lgen, r_rkey;           /* (r_rkey: the key held was written: its release too) */
-static int32_t r_lkey = -1;
+static int8_t r_lkey = -1;
 static uint32_t r_lst, r_pat;
 
 /* WASP: the black keys on the voice. Their settings (vox_padcfg), the pads held (vox_pads), the render's state */
@@ -109,17 +112,24 @@ static volatile uint32_t p_pads;
 static volatile uint32_t fx_sl;          /* (VOICE FX) SLICER, DELAY, FILTER, CRUSH */
 static volatile float fx_dl, fx_fl, fx_cr;
 static uint32_t r_pads;                  /* the pads as the render last saw them */
-static int32_t r_roll = -1, r_rk = -1;   /* the roll pad rolling, the slice it rolls */
+static int8_t r_roll = -1, r_rk = -1;   /* the roll pad rolling, the slice it rolls */
 static int32_t r_rnext = -1;             /* samples to its next repeat; -1: waiting for the next 16th */
 static uint32_t r_rn;                    /* repeats so far */
-static int32_t f_k = -1, f_next;         /* FREEZE: the slice looping (-1 none), samples to its next turn */
+static int8_t f_k = -1;
+static int32_t f_next;                   /* FREEZE: the slice looping (-1 none), samples to its next turn */
 static float r_half = 1.0f, r_tape = 1.0f, r_tg = 1.0f, d_send;   /* HALF's and the tape's speeds, the tape's gain, DUB's send */
 static float fl_s, fa1, fa2, fa3, fk;    /* the FILTER: where its throw is, its coefficients */
 static uint8_t fl_on, fl_hp;
 static float g_p, g_open, g_ph;          /* GATE: its length and open part (samples), where in it the block starts */
 static uint32_t r_rng = 0x5EED2317u;
 static uint32_t r_free;                  /* (stopped: the GATE's own clock) */
-static int32_t r_lastk = -1;             /* the slice begun last */
+static int8_t r_lastk = -1;             /* the slice begun last */
+static uint32_t sc_at;                   /* SCRATCH: the decoder's state kept where its next piece can begin (going back:
+                                          * 256 samples before this one); its mode while held, its hand, its way out */
+static int16_t sc_pr;
+static uint8_t sc_ix, sc_m;
+static brk_scr_t sc_s;
+static vo_t sc_o;
 /* (a loop kept as written: clang unrolls the small ones at -O2, and the flash is full) */
 #if defined(__clang__)
 #define VF_ROLLED _Pragma("clang loop unroll(disable)")
@@ -191,6 +201,7 @@ BRK_COLD void vox_set(const uint8_t *adpcm, uint32_t len, uint32_t rate, const u
                                           * changed playing) */
     vd = 0;
     v_gen++;
+    sc_at = 0xFFFFFFFFu;
     if (!adpcm || !len || rate < 4000u || rate > 48000u || !nslices || nslices > VOX_SLICES)   /* (a rate past those:
                                           * no voice of ours, the render's reads a sample without end) */
         return;
@@ -522,7 +533,7 @@ static BRK_COLD void v_trig(int32_t k, int32_t len, float amp, float pm, int pla
     v->end = (r_pads & (PB(PAD_HALF) | PB(PAD_TAPESTOP))) ? v_len : v_sl[k + 1];
     v->amp = amp;
     v->pm = pm;
-    v->f1 = v->f2 = 0.0f;
+    v->o.f1 = v->o.f2 = 0.0f;
     v->rev = 0u;
     {
         float p = sp_p(v);
@@ -582,7 +593,7 @@ static float h_read(vv_t *v, vg_t *h, float speed)   /* a head's sample, then mo
 static float d_send0;
 static float cr_q;                       /* (CRUSH: its step, 0 off; the samples each is held) */
 static uint32_t cr_n;
-static inline void v_out(vv_t *v, float *x, uint32_t i, float y)
+static inline void v_out(vo_t *v, float *x, uint32_t i, float y)
 {
     float e = r_tg;
     if (cr_q > 0.0f) {                   /* CRUSH: a lower rate, fewer bits */
@@ -685,7 +696,7 @@ static void v_run_rev_gran(vv_t *v, float *x, uint32_t at, uint32_t n, float lvl
             v->spos -= rs;
             if (v->gt > 0.0f && v->spos < (float)v->rlo + 64.0f * (rs > 1e-4f ? rs : 1e-4f))
                 v_fade(v, 64u);
-            v_out(v, x, at + i, acc[j] * v->g * lvl * v->amp);
+            v_out(&v->o, x, at + i, acc[j] * v->g * lvl * v->amp);
             if (v->left > 0 && --v->left == 0 && v->gt > 0.0f)
                 v_fade(v, 220u);
             if (v->g <= 0.0f && v->gt <= 0.0f) {
@@ -762,7 +773,7 @@ static void v_run(vv_t *v, float *x, uint32_t at, uint32_t n, float lvl)
                                           * last 64 at the tempo) */
                 v_fade(v, 64u);
         }
-        v_out(v, x, at + i, y * v->g * lvl * v->amp);
+        v_out(&v->o, x, at + i, y * v->g * lvl * v->amp);
         if (v->left > 0 && --v->left == 0 && v->gt > 0.0f)   /* (the GATE closes: out over 5 ms) */
             v_fade(v, 220u);
         if (v->g <= 0.0f && v->gt <= 0.0f) {
@@ -780,47 +791,25 @@ static void v_mix(float *x, uint32_t at, uint32_t n)
     v_run(&vv[1], x, at, n, lvl);
 }
 /* WASP (26 Dec 2026, DJ Poloch 23): SCRATCH on the voice (brk.h): a slice under the hand, the sequence running on silent
- * under it; a piece at a time, decoded forwards into the stack, whichever way the hand goes. sc_at, sc_pr, sc_ix: the
- * decoder's state kept where the next piece can begin (going back: 256 samples before this one) */
+ * under it; a piece at a time, decoded forwards into the stack, whichever way the hand goes */
 #define SC_M 64u
 #define SC_BUF 320
-static uint32_t sc_m, sc_was, sc_at;
-static int32_t sc_k = -1, sc_nx, sc_pr, sc_ix;
-static float sc_amp;
-static brk_scr_t sc_s;
-static vv_t sc_v;                        /* (its FILTER's and CRUSH's state) */
 static __attribute__((noinline)) BRK_COLD void scr_run(float *x, uint32_t n, float pos16, float steplen)
 {
     int16_t buf[SC_BUF];
-    float ps[SC_M], gn[SC_M], l, lvl = v_gain * p_lvl * p_lvl, d = sc_m ? 1.0f / 96.0f : -1.0f / 96.0f, at = 0.0f;
-    uint32_t i = 0, j, m;
-    if (sc_m && !sc_was) {
-        sc_nx = r_key >= 0 ? r_key : r_lastk >= 0 ? r_lastk : 0;
-        sc_k = -1;
-    }
-    if (sc_m)
-        brk_scr_block(&sc_s, sc_m, pos16, steplen, !sc_was);
-    sc_was = sc_m;
-    m = sc_m ? sc_m : 8u;                /* (let go: out over its last 96 samples) */
-    l = 0.5f * BRK_SCR_16[(m >> 4) % BRK_SCR_RATES] * steplen * r_rp;
-    if (sc_k >= (int32_t)v_ns)
-        sc_k = -1;
+    float ps[SC_M], gn[SC_M], lvl = v_gain * p_lvl * p_lvl * (1.0f / 32768.0f);
+    float l = r_rp * brk_scr_block(&sc_s, sc_m, pos16, steplen, r_key >= 0 ? r_key : r_lastk, v_ns);
+    uint32_t i = 0, j;
     while (i < n) {
         uint32_t c = n - i < SC_M ? n - i : SC_M;
-        int32_t lo, hi, w, pr, ix;
+        int32_t lo, hi, w, pr, ix, k = sc_s.sl;
         for (j = 0; j < c; j++) {
-            float g;
-            at = brk_scr_tick(&sc_s, m, &g);
-            if (sc_k != sc_nx) {         /* (another slice: the fader shut first) */
-                g = 0.0f;
-                if (sc_s.g < 0.02f) {
-                    sc_k = sc_nx = (uint32_t)sc_nx < v_ns ? sc_nx : 0;
-                    sc_at = 0xFFFFFFFFu;
-                }
-            }
-            sc_s.g += (g - sc_s.g) * 0.03f;
-            gn[j] = sc_s.g;
-            ps[j] = brk_clampf((float)v_sl[sc_k < 0 ? 0 : sc_k] + (at - 0.12f) * l, 0.0f, (float)v_len - 1.0f);
+            float at = brk_scr_tick(&sc_s) * l;
+            if (sc_s.sl != k)            /* (another slice: in with the next piece, this one's buffer is the last one's) */
+                sc_s.g = 0.0f;
+            gn[j] = sc_s.g * sc_s.amp;
+            x[i + j] *= 1.0f - sc_s.amp; /* (the sequence under it) */
+            ps[j] = brk_clampf(at + (float)v_sl[sc_s.sl < 0 ? 0 : sc_s.sl], 0.0f, (float)v_len - 1.0f);
         }
         w = ps[c - 1u] >= ps[0];         /* (forwards) */
         lo = (int32_t)(w ? ps[0] : ps[c - 1u]);
@@ -843,8 +832,8 @@ static __attribute__((noinline)) BRK_COLD void scr_run(float *x, uint32_t n, flo
         for (; (int32_t)j < hi; j++) {
             if ((int32_t)j == w) {
                 sc_at = j;
-                sc_pr = pr;
-                sc_ix = ix;
+                sc_pr = (int16_t)pr;
+                sc_ix = (uint8_t)ix;
             }
             {
                 int32_t s = vdec(&pr, &ix, j);
@@ -855,15 +844,13 @@ static __attribute__((noinline)) BRK_COLD void scr_run(float *x, uint32_t n, flo
         for (j = 0; j < c; j++, i++) {
             int32_t p = (int32_t)ps[j], q = p + 1 < hi ? p + 1 : p;
             float y = 0.0f;
-            sc_amp = brk_clampf(sc_amp + d, 0.0f, 1.0f);
             if (p < hi)
                 y = (float)buf[p - lo] + (float)(buf[q - lo] - buf[p - lo]) * (ps[j] - (float)p);
-            x[i] *= 1.0f - sc_amp;
-            v_out(&sc_v, x, i, y * (1.0f / 32768.0f) * gn[j] * sc_amp * lvl);
+            v_out(&sc_o, x, i, y * gn[j] * lvl);
         }
     }
-    brk_scr_pos = at;
-    s_slice = sc_k;
+    brk_scr_pos = sc_s.at;
+    s_slice = sc_s.sl;
 }
 static int32_t gate_of(int32_t k, float steplen)
 {
@@ -999,7 +986,7 @@ static BRK_COLD void pads_edges(int sync, float steplen)   /* (WASP) the black k
 {
     uint32_t now = p_pads, on, off, p;
     vv_t *v = &vv[vv_last];
-    sc_m = (now & PB(PAD_TAPESTOP)) ? brk_scratch_mode() : 0u;
+    sc_m = (uint8_t)((now & PB(PAD_TAPESTOP)) ? brk_scratch_mode() : 0u);
     if (sc_m)                            /* (SCRATCH: no tape stop, all runs on under it) */
         now &= ~PB(PAD_TAPESTOP);
     on = now & ~r_pads;
@@ -1225,8 +1212,8 @@ static BRK_COLD void vox_play(float *x, uint32_t n, int playing, uint32_t step, 
     }
     if (!v_ok) {
         s_slice = -1;
-        sc_amp = 0.0f;
-        sc_was = 0u;
+        sc_s.amp = 0.0f;
+        sc_s.m = 0u;
         r_roll = f_k = -1;               /* (a roll, FREEZE: the slice they had is gone) */
         r_pads = p_pads;
         return;
@@ -1291,7 +1278,7 @@ static BRK_COLD void vox_play(float *x, uint32_t n, int playing, uint32_t step, 
             fa2 = g * fa1;
             fa3 = g * fa2;
         } else
-            vv[0].f1 = vv[0].f2 = vv[1].f1 = vv[1].f2 = 0.0f;
+            vv[0].o.f1 = vv[0].o.f2 = vv[1].o.f1 = vv[1].o.f2 = 0.0f;
         d_send0 = d_send;
         t = (r_pads & PB(PAD_DUB)) ? 1.0f : fx_dl;   /* (DUB held, else VOICE FX's DELAY) */
         d_send += (t - d_send) * 0.3f;
@@ -1305,7 +1292,7 @@ static BRK_COLD void vox_play(float *x, uint32_t n, int playing, uint32_t step, 
     if (r_n != q_n) {                    /* a press: on the next 16th (playing), else at once */
         r_n = q_n;
         if (q_key >= 0 && (uint32_t)q_key < v_ns) {
-            sc_nx = q_key;               /* (SCRATCH: that slice under the hand) */
+            sc_s.nx = q_key;             /* (SCRATCH: that slice under the hand) */
             if (sync)
                 r_pend = q_key, r_tap = 0u;
             else {
@@ -1398,7 +1385,7 @@ static BRK_COLD void vox_play(float *x, uint32_t n, int playing, uint32_t step, 
         } else if (!vv[vv_last ^ 1u].on)
             s_slice = -1;
     }
-    if (sc_m || sc_amp > 0.0f) {
+    if (sc_m || BRK_SCR_ON(sc_s)) {
         float p16 = (float)(step & 15u) + phase16 - (float)n / steplen;
         scr_run(x, n, !playing ? -1.0f : p16 < 0.0f ? p16 + 16.0f : p16, steplen);
     }

@@ -229,6 +229,19 @@ static void test_scratch(void)           /* (26 Dec 2026) under it the sequence 
     render(40u);
     CHECK(vox_slice() == 5 && peak > 0.1f, "scratch, stopped: the key's slice (%d, %.2f)", (int)vox_slice(), peak);
     vox_key(5, 0);
+    {                                    /* (keys changed under the hand: the fader shut between, no jump) */
+        float d = 0.0f, last = x[N - 1u];
+        for (i = 0; i < 600u; i++) {
+            if (i % 7u == 0u)
+                vox_key((int32_t)(i * 5u % 16u), 1);
+            render(1u);
+            for (j = 0; j < N; j++) {
+                d = fabsf(x[j] - last) > d ? fabsf(x[j] - last) : d;
+                last = x[j];
+            }
+        }
+        CHECK(d < 0.3f, "scratch, a key every 40 ms: no jump (%.3f)", d);
+    }
     vox_pads(0u);
     brk_scratch(0u);
 }

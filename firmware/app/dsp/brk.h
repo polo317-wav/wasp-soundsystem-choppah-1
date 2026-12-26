@@ -103,15 +103,18 @@ enum { BRK_RS_GRID, BRK_RS_NOW, BRK_RS_8TH, BRK_RS_BEAT, BRK_RS_N };   /* (NEXT 
  * as far on as the break runs in half a cycle, so the pitch is the break's own (1.5 times it at the fastest) */
 enum { SCR_BABY, SCR_CHIRP, SCR_TRANS, SCR_CUT, SCR_HAND, BRK_SCRS };
 #define BRK_SCR_RATES 5u
-extern const float BRK_SCR_16[BRK_SCR_RATES];
-typedef struct { float ph, dph, at, to, g; int32_t jog; } brk_scr_t;   /* (the break's, the voice's: vox.c) */
+/* (the break's, the voice's: vox.c) its cycle, the record's place, where HAND wants it, the fader, how far it is over the
+ * loop 0..1; the detents seen, the mode (bit 7: let go), the slice under the hand, the one asked */
+typedef struct { float ph, at, to, g, amp; uint8_t jog, m; int8_t sl, nx; } brk_scr_t;
 void brk_scratch(uint32_t m);            /* main loop: 0 the tape stop, else 8 | SCR_* | rate << 4 */
 uint32_t brk_scratch_mode(void);
 void brk_scratch_jog(int32_t d);         /* (HAND: detents) */
-/* render: a block begins (pos16: the 16ths so far, < 0 stopped; first: pressed now); a sample: the record's place (0 the
- * slice's start .. 1 half a cycle on), the fader wanted in *g */
-void brk_scr_block(brk_scr_t *s, uint32_t m, float pos16, float steplen, int first);
-float brk_scr_tick(brk_scr_t *s, uint32_t m, float *g);
+/* render: a block begins, m the mode while held, else 0 (pos16: the 16ths so far, < 0 stopped; k: the slice as it is
+ * pressed; ns: how many there are); how far a push goes, in samples. A sample: the record's place (0 the slice's start ..
+ * 1 a push on). BRK_SCR_ON: to be heard */
+float brk_scr_block(brk_scr_t *s, uint32_t m, float pos16, float steplen, int32_t k, uint32_t ns);
+float brk_scr_tick(brk_scr_t *s);
+#define BRK_SCR_ON(s) ((s).amp > 0.0f || ((s).m && (s).m < 128u))
 extern volatile float brk_scr_pos;       /* (the place last heard, the break's or the voice's: the platter's) */
 #define BRK_STRETCH 0.2f                 /* (HALF SPEED under this is STRETCH: 1/8, 1/16, 1/32, the pitch always kept) */
 extern const char *const BRK_ROLL_DIV_NAME[BRK_ROLL_DIVS];
