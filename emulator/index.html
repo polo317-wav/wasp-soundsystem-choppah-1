@@ -177,7 +177,7 @@ kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); b
 .vox .vxsure.bad { color: #ff9b3d; }
 .vox #vxTap.hit { background: #ffd400; color: #000; }
 
-@font-face { font-family: "Jersey 10"; font-weight: 400 700; size-adjust: 128%; src: url(lib/jersey-10-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Wasp Pixel"; src: url(lib/wasp-pixel.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url(lib/hanken-grotesk-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 500 600; src: url(lib/hanken-grotesk-latin-600-normal.woff2) format("woff2"); font-display: swap; }
 html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}
@@ -199,8 +199,8 @@ main { max-width: none; }
 .in, .emu, .vox, .rack, .speak { padding-inline: max(20px, calc((100% - 1200px) / 2)); }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
-body > header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
-h2, .tour-step h3, .top-name { font-family: "Jersey 10", "Arial Black", sans-serif; font-weight: 400; }
+body > header:not(.top) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+h2, .tour-step h3, .top-name { font-family: "Wasp Pixel", "Arial Black", sans-serif; font-weight: 400; }
 
 /* the bar on top */
 .top { position: fixed; inset: 0 0 auto; z-index: 20; height: 56px; display: flex; align-items: center; gap: 24px; padding: 0 20px; background: rgba(0, 0, 0, .94); color: var(--t1); font-size: 15px; }
@@ -275,7 +275,7 @@ h2, .tour-step h3, .top-name { font-family: "Jersey 10", "Arial Black", sans-ser
 
 /* the tape: it only runs while you scroll */
 .tape { background: #ff7332; color: #000; overflow: clip; position: relative; z-index: 1; }
-.tape-run { display: flex; width: max-content; will-change: transform; padding: 12px 0; font: 400 clamp(24px, 3.6vw, 48px)/1.1 "Jersey 10", "Arial Black", sans-serif; }
+.tape-run { display: flex; width: max-content; will-change: transform; padding: 12px 0; font: 400 clamp(24px, 3.6vw, 48px)/1.1 "Wasp Pixel", "Arial Black", sans-serif; }
 .tape-run span { white-space: nowrap; padding-right: .5em; }
 .tape-run i { display: inline-block; width: .55em; height: .55em; margin-left: .4em; background: #000; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 61%, 82% 98%, 50% 76%, 18% 98%, 31% 61%, 0 38%, 38% 35%); }
 
@@ -298,7 +298,7 @@ h2, .tour-step h3, .top-name { font-family: "Jersey 10", "Arial Black", sans-ser
 .wasp-upd ul b { color: var(--t1); font-weight: 600; }
 .wasp-upd-new { grid-template-columns: 1fr; padding: 0 0 48px; border: 0; }
 .wasp-upd-new header { display: flex; align-items: baseline; gap: 20px; }
-.wasp-upd-new header b { font: 400 clamp(72px, 15vw, 200px)/.9 "Jersey 10", "Arial Black", sans-serif; letter-spacing: -.02em; }
+.wasp-upd-new header b { font: 400 clamp(72px, 15vw, 200px)/.9 "Wasp Pixel", "Arial Black", sans-serif; letter-spacing: -.02em; }
 .wasp-upd-body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 24px; }
 
 .f-voice { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -318,7 +318,7 @@ h2, .tour-step h3, .top-name { font-family: "Jersey 10", "Arial Black", sans-ser
 
 .wasp-howto { list-style: none; counter-reset: s; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
 .wasp-howto li { counter-increment: s; display: block; padding-left: 64px; position: relative; font-size: 18px; min-height: 48px; }
-.wasp-howto li::before { content: counter(s); position: absolute; left: 0; top: -4px; font: 400 44px/1 "Jersey 10", sans-serif; }
+.wasp-howto li::before { content: counter(s); position: absolute; left: 0; top: -4px; font: 400 44px/1 "Wasp Pixel", sans-serif; }
 .wasp-howto b, .wasp-lead b { font-weight: 600; }
 .wasp-flasher { width: 100%; height: 900px; border: 0; border-radius: 14px; background: #0e0e0d; display: block; }
 
@@ -396,7 +396,7 @@ kbd { background: var(--raised); border-color: var(--line2); color: var(--t1); f
 
 
 .vox .vxhead h2 { margin: 0 0 12px; }
-.vox h2, .rack > h2 { font-family: "Jersey 10", "Arial Black", sans-serif !important; font-weight: 400; }
+.vox h2, .rack > h2 { font-family: "Wasp Pixel", "Arial Black", sans-serif !important; font-weight: 400; }
 .rack > h2 { max-width: 22ch; }
 .black .f-voice > img, .black .f-row img { box-sizing: border-box; padding: clamp(10px, 4%, 22px); background: #1c1c1a; border-radius: 20px; }
 @media (max-width: 820px) {
@@ -426,7 +426,7 @@ kbd { background: var(--raised); border-color: var(--line2); color: var(--t1); f
 .rack-head .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rack-head label, .rack-head .grp > span { font-weight: 500; color: var(--t2); font-size: 14px; }
 .rack-head .bpm { justify-content: center; }
-.rack-head input#rk-bpm { width: 132px; height: 64px; font: 400 40px/1 "Jersey 10", "Arial Black", sans-serif; color: var(--y); background: #14130a; border: 0; border-radius: 10px; padding: 0 12px; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+.rack-head input#rk-bpm { width: 132px; height: 64px; font: 400 40px/1 "Wasp Pixel", "Arial Black", sans-serif; color: var(--y); background: #14130a; border: 0; border-radius: 10px; padding: 0 12px; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
 .rack-head input#rk-bpm::-webkit-inner-spin-button { display: none; }
 .rack-head label.chk { font-size: 14px; }
 .meter { width: 168px; height: 20px; border: 0; border-radius: 4px; background: repeating-linear-gradient(90deg, #26261f 0 5px, #000 5px 7px); overflow: hidden; container-type: inline-size; }
@@ -444,7 +444,7 @@ kbd { background: var(--raised); border-color: var(--line2); color: var(--t1); f
 .mod:not(.off) { --pl: #fbd200; --in: #0d0c06; --in2: #3a3308; --tr: rgba(0, 0, 0, .2); --va: #000; --hd: #fbd200; }
 .mod.always { --pl: #fff7d7; --in2: #55503c; --hd: #fff7d7; }
 .mod-head { min-height: 40px; }
-.mod h3 { font: 400 22px/1.1 "Jersey 10", "Arial Black", sans-serif; color: var(--in); letter-spacing: 0; }
+.mod h3 { font: 400 22px/1.1 "Wasp Pixel", "Arial Black", sans-serif; color: var(--in); letter-spacing: 0; }
 .mod .sub { color: var(--in2); font-size: 14px; line-height: 1.45; margin: 8px 0 16px; flex: none; max-width: 62ch; }
 .rack .sw { flex: none; min-width: 76px; min-height: 40px; border-radius: 20px; border: 0; background: #000; color: #ecebe6; font: 500 14px/1 "Hanken Grotesk", sans-serif; letter-spacing: 0; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 12px; }
 .rack .sw::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #45443d; }
@@ -506,7 +506,7 @@ kbd { background: var(--raised); border-color: var(--line2); color: var(--t1); f
 /* his two slogans */
 .tape { background: #fbd200; } .tape.bang { background: #ff7332; }
 .outro { background: #000; color: #fbd200; padding: clamp(72px, 12vw, 180px) 20px clamp(48px, 7vw, 96px); overflow: clip; }
-.outro p { font: 400 clamp(46px, 12.6vw, 215px)/.92 "Jersey 10", "Arial Black", sans-serif; margin: 0; letter-spacing: -.02em; }
+.outro p { font: 400 clamp(46px, 12.6vw, 215px)/.92 "Wasp Pixel", "Arial Black", sans-serif; margin: 0; letter-spacing: -.02em; }
 .outro span { display: block; } .outro span:last-child { color: #ff7332; }
 
 /* the language, always at the top right */
@@ -526,7 +526,7 @@ kbd { background: var(--raised); border-color: var(--line2); color: var(--t1); f
 .vox .vxview { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #262623; }
 .vox .vxview button { border: 0; background: none; color: var(--t2); min-height: 38px; padding: 0 16px; border-radius: 7px; } .vox .vxview button[aria-pressed="true"] { background: var(--t1); color: #000; }
 .vox .vxv { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr) auto; gap: 4px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line2); }
-.vox .vxv b { font: 400 20px/1.2 "Jersey 10", "Arial Black", sans-serif; color: var(--y); overflow-wrap: anywhere; }
+.vox .vxv b { font: 400 20px/1.2 "Wasp Pixel", "Arial Black", sans-serif; color: var(--y); overflow-wrap: anywhere; }
 .vox .vxv .dim { color: var(--t2); font-size: 14px; font-variant-numeric: tabular-nums; }
 .vox .vxacts { display: flex; flex-wrap: wrap; gap: 8px; } .vox .vxacts button, .vox .vxfoot button { min-height: 40px; padding: 0 14px; }
 .vox .vxacts .del[data-armed] { background: #ff7332; border-color: #ff7332; color: #000; }
@@ -549,7 +549,7 @@ kbd { background: var(--raised); border-color: var(--line2); color: var(--t1); f
 .rel-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
 .rel-groups section { border-top: 3px solid var(--t1); padding-top: 16px; } .rel-groups section:first-child, .rel-groups .rel-beta { grid-column: 1 / -1; }
 .rel-groups section:first-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 56px; max-width: none; }
-.band .rel-groups h3 { font: 400 26px/1.15 "Jersey 10", "Arial Black", sans-serif; margin: 0 0 16px; } .rel-beta p { margin: 0; color: var(--t2); max-width: 66ch; }
+.band .rel-groups h3 { font: 400 26px/1.15 "Wasp Pixel", "Arial Black", sans-serif; margin: 0 0 16px; } .rel-beta p { margin: 0; color: var(--t2); max-width: 66ch; }
 @media (max-width: 820px) { .rel-groups, .rel-groups section:first-child ul { grid-template-columns: minmax(0, 1fr); } }
 /* the announcement */
 .ann { border: 0; padding: 0; width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; background: #fbd200; color: #0d0c06; border-radius: 20px; }
@@ -567,7 +567,7 @@ html:has(.ann[open]) { overflow: hidden; }
 /* the video, upright */
 .vid-2 { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; } .vid h2 { max-width: 11ch; }
 .vid-frame { aspect-ratio: 9 / 16; background: #0b0b0a; border: 1px solid var(--line2); border-radius: 16px; overflow: hidden; } .vid-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
-.vid-beta { display: inline-block; margin: 0 0 20px; background: #ff7332; color: #000; font: 400 clamp(18px, 2.4vw, 26px)/1.1 "Jersey 10", "Arial Black", sans-serif; padding: .3em .6em .42em; }
+.vid-beta { display: inline-block; margin: 0 0 20px; background: #ff7332; color: #000; font: 400 clamp(18px, 2.4vw, 26px)/1.1 "Wasp Pixel", "Arial Black", sans-serif; padding: .3em .6em .42em; }
 @media (max-width: 720px) { .vid-2 { grid-template-columns: minmax(0, 1fr); } .vid-t { order: -1; } .vid-frame { width: 100%; max-width: 400px; margin-inline: auto; } }
 /* backing up; a fault told */
 .sich { background: #0e0e0d; color: #ecebe6; --t1: #ecebe6; --t2: #a9a8a1; --t3: #85847d; --line2: rgba(236, 235, 230, .16); border-radius: 14px; padding: clamp(20px, 3vw, 32px); margin: 0 0 16px; scroll-margin-top: 72px; }
@@ -606,7 +606,7 @@ html:has(.ann[open]) { overflow: hidden; }
 .band .ta-top h2 { max-width: 13ch; font-size: clamp(32px, 4.3vw, 58px); margin-bottom: 14px; } .ta-top .wasp-lead { margin: 0 0 20px; max-width: 54ch; font-size: 16px; }
 .ta-top .btn1 { background: #000; color: #fbd200; border: 0; cursor: pointer; font-family: inherit; min-width: 128px; justify-content: center; } .ta-top .btn1:hover { background: #2b1206; }
 .ta-lcd { background: #000; color: #fbd200; border-radius: 20px; padding: 20px 22px 22px; }
-.ta-lcd p { margin: 0; min-height: 3.1em; color: #ecebe6; font-size: 16px; } .ta-lcd p b { display: block; font: 400 clamp(24px, 2.6vw, 34px)/1.15 "Jersey 10", "Arial Black", sans-serif; color: #fbd200; }
+.ta-lcd p { margin: 0; min-height: 3.1em; color: #ecebe6; font-size: 16px; } .ta-lcd p b { display: block; font: 400 clamp(24px, 2.6vw, 34px)/1.15 "Wasp Pixel", "Arial Black", sans-serif; color: #fbd200; }
 .ta-lcd canvas { display: block; width: 100%; height: clamp(110px, 13vw, 170px); margin-top: 14px; }
 .ta-keys { display: flex; margin: clamp(24px, 3vw, 40px) 0 0; background: #000; border-radius: 24px 24px 0 0; padding: 14px 14px 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .ta-half { position: relative; flex: 1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); height: clamp(220px, 22vw, 300px); }
@@ -650,66 +650,118 @@ html:has(.ann[open]) { overflow: hidden; }
 @media (max-width: 820px) { .ta-lcd { padding: 16px 18px; } .ta-lcd canvas { height: 92px; margin-top: 10px; } .ta-top { gap: 24px; } }
 @media (max-width: 360px) { .top { gap: 10px; padding: 0 12px; } .lang button { min-width: 36px !important; } }
 .vox .vxpad span { color: var(--t2); white-space: nowrap; }
-/* ---- the quiet page: his graffiti is the one picture made by hand, everything around it is pixels ---- */
+/* ---- the look of Wasptribe's page, his other firmware's: the display's yellow, black ink, the pixel font of his firmware, square corners ---- */
 main :not(.device, .device *), .top *, .foot * { border-radius: 0 !important; }
 html { scroll-behavior: smooth; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.tour { height: auto; } .stage { padding: 56px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: minmax(0, 1fr) auto; min-height: min(100svh, 900px); box-sizing: border-box; }
-.hero-art { image-rendering: pixelated; width: min(38vw, 516px); height: auto; align-self: start; justify-self: start; }
-.fm { grid-column: 2; grid-row: 1 / 3; display: grid; place-items: center; min-width: 0; padding: 0 16px; }
-#fm { display: block; image-rendering: pixelated; cursor: grab; touch-action: pan-y; } #fm:active { cursor: grabbing; }
-.hero-copy { padding: 16px 0 max(40px, 6svh) max(20px, calc((100vw - 1200px) / 2)); max-width: 620px; }
-.hero-copy h2 { font: 400 clamp(28px, 3.1vw, 44px)/1.08 "Jersey 10", sans-serif; margin-bottom: 14px; }
-.hero-copy p { font-size: 16px; }
-.btn1, .btn2, .top-flash, .vox .vxbtns button, .start button, .band .ta-top .btn1 { border: 0; margin: 4px; cursor: pointer; font-family: "Jersey 10", "Arial Black", sans-serif; font-weight: 400; font-size: 18px; --b: var(--y); background: var(--b); color: #000;
-  box-shadow: -4px 0 var(--b), 4px 0 var(--b), 0 -4px var(--b), 0 4px var(--b), inset 0 -4px rgba(0, 0, 0, .22); transition: none; }
-.btn2, .vox .vxbtns button:not(.go) { --b: #2b2720; color: var(--t1); }
-.btn1:hover, .top-flash:hover, .band .ta-top .btn1:hover { --b: #ffec94; background: var(--b); } .btn2:hover { --b: #474237; }
-.btn1:active, .btn2:active, .top-flash:active { transform: translateY(4px); } .btn1:focus-visible, .btn2:focus-visible, .top-flash:focus-visible { outline-offset: 7px; }
-.top-flash { font-size: 16px; min-height: 32px; } .cta { gap: 12px 16px; }
-#heroPlay::before { content: ""; width: 14px; height: 16px; margin-right: 12px; background: currentColor; clip-path: polygon(0 0, 25% 0, 25% 12.5%, 50% 12.5%, 50% 25%, 75% 25%, 75% 37.5%, 100% 37.5%, 100% 62.5%, 75% 62.5%, 75% 75%, 50% 75%, 50% 87.5%, 25% 87.5%, 25% 100%, 0 100%); }
-#heroPlay[aria-pressed="true"]::before { clip-path: none; }
-b.beta { font: 400 17px/1 "Jersey 10", sans-serif; }
-.cream { position: relative; } .cream::before { content: ""; position: absolute; inset: -16px 0 auto; height: 16px; pointer-events: none; background: conic-gradient(#fff7d7 25%, transparent 0 50%, #fff7d7 0 75%, transparent 0) 0 0 / 16px 16px repeat-x; }
-.ta-lcd, .ta-keys { background: #17140f; } .ta-w { color: #474237; } .band .ta-top h2, .band h2, .vox h2 { font-size: clamp(32px, 4vw, 56px); }
+h1, h2, h3.big, .only h3, .top, #mlist, .wasp-upd header b, .wasp-rel > summary b, .fold > summary b { font-family: "Wasp Pixel", "Arial Black", sans-serif; font-weight: 400; font-synthesis: none; }
+main .in, .vox, .rack, .foot .in { padding-inline: max(20px, calc((100% - 1160px) / 2)); }
+.band, .vox { padding-block: clamp(56px, 8vw, 110px); }
+.band h2, .vox h2 { font-size: 40px; line-height: 1; margin: 0 0 24px; max-width: none; overflow-wrap: break-word; text-wrap: wrap; }
+@media (min-width: 700px) { .band h2, .vox h2 { font-size: 70px; } } @media (min-width: 1200px) { .band h2, .vox h2 { font-size: 100px; margin-bottom: 32px; } }
+.band.dark, .vox { background: #171714; } .yellow { --t2: #2b2606; --line: rgba(13, 12, 6, .3); background: var(--y); } .vox { --raised: #0b0b0a; }
+.wasp-lead, .vox .vxhead .vxsub { font-size: 17px; max-width: 64ch; margin-bottom: 36px; }
+:focus-visible { outline: 3px solid #fff; } .yellow :focus-visible, .tour :focus-visible, .top.lit :focus-visible { outline-color: #000; }
+.btn1, .btn2, .vox .vxbtns button, .start button, .bar button, .vox button, .sich .btn1, #melden .btn1 { min-height: 48px; padding: 0 20px; border: 2px solid #77756a; background: #000; color: #ecebe6; font: 600 16px/1.1 "Hanken Grotesk", system-ui, sans-serif; cursor: pointer; transition: none; }
+.btn1, .vox button.go, .vox .vxbtns .go, .start button, .sich .btn1, #melden .btn1 { background: var(--y); color: #000; border-color: var(--y); }
+.btn1:hover, .btn2:hover, .bar button:hover, .vox button:hover:not(:disabled) { border-color: #fff; } .btn1:hover, .vox button.go:hover:not(:disabled) { background: var(--y); }
+.vox .vxacts button, .vox .vxfoot button, .bar button, .vox .vxfxpre button { min-height: 44px; padding: 0 14px; font-size: 15px; } .vox .vxpad { padding: 6px 2px; } .cta { gap: 12px; }
+.vox select, .vox input[type="text"], .vox input[type="number"], .me-form :is(select, input, textarea) { min-height: 48px; border: 1px solid #77756a; background: #000; font-size: 16px; }
+/* the title band of the firmware, as the bar on top; MENU opens the list */
+.top { max-width: none; margin: 0; background: #000; color: var(--y); font-size: 20px; line-height: 1; gap: 16px; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+.top-name { font-size: inherit; color: inherit; } .top a { text-decoration: none; } .top button { font: inherit; color: inherit; background: none; border: 0; height: 44px; padding: 0 10px; cursor: pointer; } .where { flex: 1; white-space: nowrap; overflow: hidden; text-align: right; padding-right: 8px; }
+.top.lit { background: var(--y); color: #000; } .top .open { background: var(--y); color: #000; flex: none; padding: 0 14px; } .top.lit .open { background: #000; color: var(--y); }
+.lang { background: none; padding: 0; gap: 0; } .lang button { font: inherit; min-width: 44px !important; color: inherit; opacity: .72; } .lang button:hover { color: inherit; } .lang button[aria-pressed="true"] { background: none; color: inherit; opacity: 1; box-shadow: inset 0 -4px 0 currentColor; }
+@media (max-width: 700px) { .where { display: none; } .lang { margin-left: auto; } .top { gap: 8px; } } @media (max-width: 360px) { .top-name { font-size: 16px; } .top .open { padding: 0 8px; } }
+#mlist { border: 0; padding: 0; margin: 0 0 0 auto; width: min(100%, 760px); max-width: none; height: 100dvh; max-height: none; background: #000; color: var(--y); font-size: 30px; line-height: 1; overflow-y: auto; overscroll-behavior: contain; }
+#mlist::backdrop { background: rgba(0, 0, 0, .6); } .mtop { display: flex; justify-content: space-between; align-items: center; background: var(--y); color: #000; height: 56px; padding: 0 12px 0 20px; font-size: 20px; position: sticky; top: 0; } .mtop b, #mlist a b { font-weight: 400; } .mtop button { font: inherit; height: 44px; padding: 0 14px; border: 0; background: #000; color: var(--y); cursor: pointer; }
+#mlist ul { list-style: none; margin: 0; padding: 12px 0; } #mlist a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 20px; min-height: clamp(48px, 8.4dvh, 72px); padding: 6px 20px; text-decoration: none; color: var(--y); box-sizing: border-box; } #mlist span { font-size: 20px; }
+#mlist a:hover, #mlist a:focus, #mlist a:focus-visible { background: var(--y); color: #000; outline: 0; } #mlist a[aria-current] b::before { content: "> "; } html:has(#mlist[open]) { overflow: hidden; }
+@media (max-width: 480px) { #mlist span { font: 400 15px/1.3 "Hanken Grotesk", system-ui, sans-serif; } }
+@media (prefers-reduced-motion: no-preference) { #mlist[open] li { animation: row .16s steps(4) both; animation-delay: calc(var(--i, 0) * .03s); } } @keyframes row { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* the hero: the relief fills the first screen, the name stands on it (film.js) */
+.tour { position: relative; height: auto; background: var(--y); color: #13100a; } .stage { display: block; background: none; padding: 80px max(20px, calc((100% - 1300px) / 2)) 40px; }
+.hero { display: grid; gap: 20px 48px; align-items: center; } #head { display: block; width: min(100%, 900px); height: auto; image-rendering: pixelated; }
+.tour h1 { font-size: min(12.6vw, 200px); line-height: .9; margin: 0 0 16px; } .copy p { max-width: 32em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; margin: 0 0 20px; }
+.tour .btn2 { border-color: #13100a; background: transparent; color: #13100a; } .tour .btn1 { background: #13100a; border-color: #13100a; color: var(--y); } .tour .btn2:hover { background: #13100a; color: var(--y); }
+#heroPlay::before { content: ""; width: 12px; height: 14px; margin-right: 10px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } #heroPlay[aria-pressed="true"]::before { clip-path: none; }
+.steps { list-style: none; margin: 0; padding: 64px 0 32px; display: grid; gap: 48px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); } .steps img { width: 100%; height: auto; aspect-ratio: 2; image-rendering: pixelated; margin-bottom: 18px; }
+.steps h2 { font-size: 30px; line-height: 1; margin: 0 0 10px; } .steps p { max-width: 34ch; margin: 0; font-size: 18px; }
+#swarm { display: none; } .film .tour { height: 480vh; height: 480svh; } .film .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; padding: 0; min-height: 0; }
+.film #swarm { display: block; position: absolute; left: 0; top: 56px; width: 100%; height: calc(100% - 56px); touch-action: pan-y; } .film #head, .film .steps img { display: none; } .film .hero { display: contents; }
+.film .copy { position: absolute; left: max(24px, calc((100% - 1400px) / 2)); bottom: 5svh; right: 24px; will-change: transform, opacity; pointer-events: none; } .film .copy .cta { pointer-events: auto; width: fit-content; } .film .copy p { max-width: min(100%, 30em); }
+.film .tour h1 { font-size: min(12.6vw, 26svh); } .film .steps { display: block; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.film .steps li { display: block; position: absolute; left: max(24px, calc((100% - 1400px) / 2)); top: 32%; width: min(32vw, 520px); visibility: hidden; will-change: transform, opacity; } .film .steps h2 { font-size: clamp(40px, 5vw, 80px); margin-bottom: 20px; } .film .steps p { font-size: clamp(18px, 1.5vw, 22px); }
+.film .steps .you { left: 0; width: 100%; top: auto; bottom: 7svh; text-align: center; } .film .you p { max-width: none; }
+@media (max-width: 820px), (orientation: portrait) { .tour h1, .film .tour h1 { font-size: min(21vw, 15svh); } .tour h1 span { display: block; } .film .copy { left: 20px; right: 20px; bottom: max(24px, env(safe-area-inset-bottom)); } .film .steps li { left: 20px; right: 20px; width: auto; top: 60%; } .film .steps .you { left: 0; right: 0; width: auto; bottom: auto; top: 64%; padding: 0 20px; } }
+@media (orientation: landscape) and (max-height: 559px) { .film .tour h1 { font-size: 20svh; } .film .tour h1 span { display: block; } .film .copy p { max-width: 21em; font-size: 16px; margin-bottom: 14px; } .film .copy { bottom: 4svh; } .film .steps li { width: 40vw; top: 26%; } .film .steps h2 { font-size: 34px; margin-bottom: 12px; } .film .steps .you { bottom: 4svh; } }
+/* the beta's notice under the film */
+.alpha { padding: 36px max(20px, calc((100% - 1160px) / 2)); background: #171714; display: grid; gap: 14px 48px; align-items: center; } .alpha strong { font: 400 20px/1.25 "Wasp Pixel", "Arial Black", sans-serif; color: var(--y); } .alpha p { margin: 0; max-width: 70ch; }
+@media (min-width: 900px) { .alpha { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .alpha strong { font-size: 30px; grid-row: span 2; } }
+.emu { padding-block: 40px 72px; } .start { background: rgba(0, 0, 0, .55); }
+/* the keys to play, on the yellow */
+#tasten { padding-block: clamp(56px, 8vw, 110px) 0; } .band .ta-top h2 { font-size: 40px; max-width: none; margin-bottom: 20px; } @media (min-width: 700px) { .band .ta-top h2 { font-size: 60px; } } @media (min-width: 1200px) { .band .ta-top h2 { font-size: 70px; } }
+.ta-top .btn1, .ta-top .btn1:hover { background: #0d0c06; color: var(--y); border: 2px solid #0d0c06; } .ta-lcd, .ta-keys { background: #0d0c06; } .ta-lcd p b { font-family: "Wasp Pixel", "Arial Black", sans-serif; } .ta-b { background: #0d0c06; box-shadow: 0 0 0 3px #fbd200; } .ta-w { background: #fff7d7; color: #3d392b; } .ta-keys { background: #fbd200; padding-inline: 0; } .ta-w { border: 3px solid #0d0c06 !important; border-bottom: 0 !important; margin: 0 1px; } .ta-w.on, .ta-b.on { background: #ff7332; color: #000; }
+.vox .vxboard, .vox .vxfx { background: #000; } .vox .vxv b { font-family: "Wasp Pixel", "Arial Black", sans-serif; }
+@media (max-width: 820px) { .ta-half:first-child .ta-w { border-radius: 0 !important; } }
+/* what it can do: the display on the left, words on the right */
+.only { list-style: none; margin: 0 0 64px; padding: 0; } .only li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(28px, 5vw, 72px); align-items: center; padding: 36px 0; border-top: 1px solid var(--line2); }
+.only img { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--line2); box-sizing: border-box; } .band .only h3, .band h3.big { font: 400 clamp(32px, 4vw, 44px)/1 "Wasp Pixel", "Arial Black", sans-serif; margin: 0 0 14px; } .band .only h3 { color: var(--y); }
+.only p { margin: 0 0 12px; max-width: 52ch; } .only .do { color: var(--t2); } .only .do b { color: var(--t1); font-weight: 600; } .only .state { margin: 0; font-size: 15px; color: var(--t2); }
+.wasp-table td:last-child, .wasp-table thead th:last-child { color: var(--y); } .wasp-table caption { font: 400 clamp(24px, 3vw, 36px)/1.1 "Wasp Pixel", "Arial Black", sans-serif; margin-bottom: 20px; }
+@media (max-width: 820px) { .only li { grid-template-columns: 1fr; } .only img { max-width: 360px; } }
+/* Update News: the version large on the left, what is new on the right */
+.wasp-upd-new, .older .wasp-upd { display: grid; gap: 20px 48px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: 0; border: 0; } .wasp-upd header b, .wasp-upd-new header b { font: 400 60px/.9 "Wasp Pixel", "Arial Black", sans-serif; letter-spacing: 0; color: var(--y); } @media (min-width: 1000px) { .wasp-upd header b, .wasp-upd-new header b { font-size: 90px; } }
+.wasp-upd-new header, .wasp-upd header { display: block; } .wasp-upd header span { display: block; margin-top: 10px; color: var(--t2); font-size: 17px; } .wasp-upd ul, .wasp-upd-new > ul { margin: 0; padding-left: 20px; list-style: disc; gap: 10px; font-size: 17px; max-width: none; color: var(--t1); }
+.older > summary { cursor: pointer; font: 400 20px/1.2 "Wasp Pixel", "Arial Black", sans-serif; padding: 14px 0; border-block: 1px solid var(--line2); margin-top: 40px; } .older .wasp-upd { margin-top: 48px; } .older .wasp-rel { display: block; }
+.wasp-rel > summary { border-block: 1px solid var(--line2); } .wasp-rel > summary b { font-size: 30px; color: var(--y); } .rel-lead { font-size: 20px; } .band .rel-groups h3 { font-family: "Wasp Pixel", "Arial Black", sans-serif; font-size: 20px; } .rel-groups section { border-top-width: 4px; border-color: var(--y); }
+@media (max-width: 820px) { .wasp-upd-new, .older .wasp-upd { grid-template-columns: 1fr; } }
+/* onto the FM-1 */
+.wasp-howto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); } .wasp-howto li { padding-left: 60px; font-size: 17px; } .wasp-howto li::before { font: 400 50px/1 "Wasp Pixel", "Arial Black", sans-serif; top: 0; } .sich, .wasp-flasher { background: #0d0c06; } .band .sich h3 { font: 400 20px/1.2 "Wasp Pixel", "Arial Black", sans-serif; color: var(--y); }
+.sich .btn2 { background: #000; color: #ecebe6; border: 2px solid #77756a; }
 /* the folds */
-.fold { background: #000; border-top: 4px solid #2b2720; } .fold + :not(.fold) { border-top: 4px solid #2b2720; }
-.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px 24px; min-height: 80px; padding: 8px max(20px, calc((100% - 1200px) / 2)); } .fold > summary::-webkit-details-marker { display: none; }
-.fold > summary b { font: 400 clamp(24px, 2.6vw, 34px)/1.1 "Jersey 10", sans-serif; } .fold > summary span { color: var(--t2); }
-.fold > summary::after { content: ""; margin-left: auto; flex: none; width: 24px; height: 24px; background: linear-gradient(var(--y), var(--y)) center / 24px 8px no-repeat, linear-gradient(var(--y), var(--y)) center / 8px 24px no-repeat; } .fold[open] > summary::after { background-size: 24px 8px, 0 0; }
-.fold > summary:hover b { color: var(--y); } .fold > section { padding-top: 24px; background: #000; } .fold > section > .in > h2:first-child, .fold > .rack > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (max-width: 820px) {
-  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; } .hero-art { width: min(68vw, 34svh); } .fm { grid-column: 1; grid-row: auto; margin-top: -44px; padding: 0; } .hero-copy { padding: 0 20px 40px; margin-top: -20px; }
-  .hero-copy h2 { font-size: 27px; } .cta a, .cta button { font-size: 16px; } .top-flash { font-size: 14px; } .fold > summary span { display: none; }
-}
+.fold { background: #000; border-top: 1px solid rgba(236, 235, 230, .2); } .fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px 24px; min-height: 88px; padding: 8px max(20px, calc((100% - 1160px) / 2)); } .fold > summary::-webkit-details-marker { display: none; }
+.fold > summary b { font-size: 30px; line-height: 1; color: var(--y); } .fold > summary span { color: var(--t2); } .fold > summary::after { content: ""; margin-left: auto; flex: none; width: 24px; height: 24px; background: linear-gradient(var(--y), var(--y)) center / 24px 6px no-repeat, linear-gradient(var(--y), var(--y)) center / 6px 24px no-repeat; } .fold[open] > summary::after { background-size: 24px 6px, 0 0; }
+@media (hover: hover) { .fold > summary:hover { background: var(--y); color: #000; } .fold > summary:hover :is(b, span) { color: #000; } .fold > summary:hover::after { filter: brightness(0); } } .fold > section { padding-top: 24px; background: #000; } .fold > section > .in > h2:first-child, .fold > .rack > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+@media (max-width: 820px) { .fold > summary span { display: none; } .fold > summary { min-height: 72px; } } .vid h2 { font-size: 40px !important; }
+#wasptribe { border-top: 1px solid rgba(236, 235, 230, .2); } #wasptribe p { max-width: 64ch; margin: 0 0 24px; } .foot .in { border-color: rgba(236, 235, 230, .2); }
 </style>
 </head>
 <body>
 
-<nav class="top" aria-label="Auf dieser Seite">
-  <a class="top-name" href="#tour">WASP CHOPPER</a>
-  <details><summary>Menü</summary><div class="top-links">
-    <a href="#emulator">Emulator</a><a href="#vox">Voice Chop</a><a href="#wasp-news">Update News</a><a href="#melden">Fehler melden</a><a class="only-m" href="#wasp-flash">Aufs FM-1 spielen</a>
-  </div></details>
-  <a class="top-flash" href="#wasp-flash">Aufs FM-1 spielen</a>
+<header class="top"><a class="top-name" href="#tour">WASP CHOPPER</a><span class="where" id="barAt" aria-hidden="true"></span>
   <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" value="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button><button type="button" value="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-</nav>
+  <button type="button" class="open" id="mopen" aria-haspopup="dialog">MENU</button></header>
+<dialog id="mlist" aria-label="Menü der Seite"><div class="mtop"><b>MENU</b><button type="button" id="mexit">EXIT</button></div><nav aria-label="Auf dieser Seite"><ul>
+  <li><a href="#emulator"><b>Emulator</b><span>echte Firmware</span></a></li>
+  <li><a href="#tasten"><b>Tasten</b><span>mitspielen</span></a></li>
+  <li><a href="#vox"><b>Voice Chop</b><span>deine Stimme</span></a></li>
+  <li><a href="#wasp-diff"><b>Funktionen</b><span>das ist neu</span></a></li>
+  <li><a href="#wasp-news"><b>Update News</b><span>0.9.4.0</span></a></li>
+  <li><a href="#wasp-flash"><b>Aufspielen</b><span>per USB</span></a></li>
+  <li><a href="#video"><b>Video</b><span>in Aktion</span></a></li>
+  <li><a href="#rack"><b>FX-Rack</b><span>nur im Browser</span></a></li>
+  <li><a href="#melden"><b>Fehler melden</b><span>auf GitHub</span></a></li>
+  <li><a href="#wasptribe"><b>WASPTRIBE</b><span>Electribe 2</span></a></li>
+</ul></nav></dialog>
 <header>
-  <h1>WASP CHOPPER</h1>
   <p id="fwcredit"></p>
 </header>
 <main>
 
-<section class="tour" id="tour" aria-labelledby="hero-h">
-  <div class="stage" id="stage">
-    <img class="hero-art" src="media/graffiti_pixel.png" width="172" height="157" alt="Das WASP CHOPPER Graffiti von DJ Poloch 23, gelb und orange auf Schwarz">
-    <div class="fm"><canvas id="fm" data-screen="media/shot_logo.png" tabindex="0" role="img" aria-label="Das FM-1 als Pixelgrafik. Mit den Pfeiltasten drehen"></canvas></div>
-    <div class="hero-copy">
-      <h2 id="hero-h">Ruf was rein, das FM-⁠1 zerhackt es im Takt</h2>
-      <p><b class="beta">Beta Release 0.9.3.0</b> Eine Firmware von DJ Poloch 23, gebaut auf LOAF BREAKER von FLEXOR.</p>
-      <div class="cta"><button type="button" class="btn1" id="heroPlay" aria-pressed="false">Stimme hören</button><a class="btn2" href="#emulator">Im Browser ausprobieren</a></div>
-    </div>
+<section class="tour" id="tour">
+  <div class="stage">
+    <canvas id="swarm" aria-hidden="true"></canvas>
+    <div class="hero"><img id="head" src="media/film/graffiti_ink.png" width="128" height="64" alt="Das WASP Graffiti von DJ Poloch 23 in Pixeln">
+    <div class="copy" id="copy"><h1>WASP <span>CHOPPER</span></h1><p>Hardcore-Kicks, gechoppte Breaks und deine eigene Stimme für das M‑VAVE FM‑1. Im Browser spielbar.</p><div class="cta"><button type="button" class="btn1" id="heroPlay" aria-pressed="false">Stimme hören</button><a class="btn2" href="#emulator">Im Browser spielen</a></div></div></div>
+  <ol class="steps" id="steps">
+    <li><img src="media/film/voice_still.png" width="512" height="256" alt="Die Stimme als Wellenform in 16 Slices"><h2>Ruf was rein</h2><p>Die Seite schneidet deine Stimme in 16 Slices, das FM-1 streckt sie live auf dein Tempo.</p></li>
+    <li><img src="media/film/scratch_still.png" width="512" height="256" alt="Ein Plattenteller mit der Wespe auf dem Label"><h2>Im Takt scratchen</h2><p>Eine Taste halten und der Break liegt auf dem Plattenteller. Loslassen, und er ist wieder auf dem Beat.</p></li>
+    <li><img src="media/film/kick_still.png" width="512" height="256" alt="Die Wellenform einer Kick mit HOT DRIVE"><h2>Hart verzerren</h2><p>HOT DRIVE schiebt in den Mitten, LOUD DIST ist die harte Wand.</p></li>
+    <li class="you"><img src="media/film/fm1_still.png" width="512" height="256" alt="Das FM-1 in Pixeln"><h2>Jetzt du</h2><p>Direkt hier drunter wartet der Emulator.</p></li>
+  </ol>
   </div>
 </section>
+<aside class="alpha" aria-label="Hinweis zur Beta"><strong>Beta 0.9.4.0: Die Firmware wird noch getestet</strong><p>WASP CHOPPER ist von DJ Poloch 23 und baut auf LOAF BREAKER von FLEXOR auf. Die Funktionen stehen, kleine Fehler kann es noch geben. Ausprobieren im Browser ist gefahrlos.</p><div class="cta"><a class="btn2" href="#wasp-flash">Aufs FM-1 spielen</a><a class="btn2" href="#melden">Fehler melden</a></div></aside>
 <section class="emu" id="emulator" aria-label="Emulator">
 <h2 class="sr">Emulator</h2>
 <p class="turn">Turn your phone sideways to see the FM-1 as it is.</p>
@@ -756,7 +808,7 @@ b.beta { font: 400 17px/1 "Jersey 10", sans-serif; }
 
 
 
-<section class="band black" id="tasten" aria-labelledby="ta-h"><div class="in">
+<section class="band yellow" id="tasten" aria-labelledby="ta-h"><div class="in">
   <div class="ta-top">
     <div>
       <h2 id="ta-h">Halt eine schwarze Taste</h2>
@@ -843,7 +895,121 @@ b.beta { font: 400 17px/1 "Jersey 10", sans-serif; }
 
 
 
-<section class="band cream" id="wasp-flash" aria-labelledby="flash-h">
+<section class="band black" id="wasp-diff" aria-labelledby="diff-h"><div class="in">
+  <h2 id="diff-h">Das ist neu</h2>
+  <p class="wasp-lead">WASP CHOPPER kann alles, was LOAF BREAKER am Gerät kann, bis auf Tutorial und Studio. Das hier kommt dazu.</p>
+  <ul class="only">
+  <li><img src="media/shot_voice.png" width="240" height="240" loading="lazy" alt="Bildschirm: die VOICE-Seite mit 16 Slices"><div><h3>Deine Stimme</h3><p>Bis zu acht eigene Vocals, jedes in 16 Slices auf den weißen Tasten. Das FM-1 streckt sie live auf dein Tempo, die Tonhöhe bleibt.</p><p class="do"><b>So geht's:</b> <span>Mit REC nimmst du deine Chops ins Pattern auf. Jedes Pattern kann seine eigene Stimme haben.</span></p><p class="state">Seit 0.9.0.9</p></div></li>
+  <li><img src="media/shot_scratch.png" width="240" height="240" loading="lazy" alt="Bildschirm: SCRATCH mit Plattenteller, MOVE und RATE"><div><h3>SCRATCH</h3><p>Scratcht den Slice, der gerade läuft, im Takt. Der Break läuft stumm weiter und ist nach dem Loslassen wieder auf dem Beat.</p><p class="do"><b>So geht's:</b> <span>VNL halten, K1 ganz nach rechts. K3 wählt die Bewegung, K4 das Tempo. Bei HAND drehst du die Platte mit ALGORITHM.</span></p><p class="state">Neu in 0.9.4.0</p></div></li>
+  <li><img src="media/shot_stretch.png" width="240" height="240" loading="lazy" alt="Bildschirm: STRETCH mit 1/8"><div><h3>STRETCH</h3><p>Hält den Klang fast an, ohne dass er tiefer wird. Gut für den Moment vor dem Drop.</p><p class="do"><b>So geht's:</b> <span>HLF halten und K1 nach links drehen, bis 1/8, 1/16 oder 1/32.</span></p><p class="state">Neu in 0.9.4.0</p></div></li>
+  <li><img src="media/shot_voicefx.png" width="240" height="240" loading="lazy" alt="Bildschirm: der Tab VOICE FX"><div><h3>VOICE FX</h3><p>Ein eigener Tab nur für die Stimme: Slicer, Delay, acht Filter und Crush.</p><p class="do"><b>So geht's:</b> <span>ALGORITHM wählt den Filter, K3 stellt ein, wie stark er wirkt.</span></p><p class="state">Seit 0.9.0.9</p></div></li>
+  <li><img src="media/shot_hot.png" width="240" height="240" loading="lazy" alt="Bildschirm: HOT DRIVE im Effekt-Slot"><div><h3>HOT DRIVE</h3><p>Zwei Verzerrer für die Effektkette. HOT DRIVE ist warm und schiebt in den Mitten, LOUD DIST ist eine harte Wand mit hellem Biss.</p><p class="do"><b>So geht's:</b> <span>FX drücken und PRESETS drehen, hinter CLIP kommen beide.</span></p><p class="state">Seit 0.9.0.9</p></div></li>
+  </ul>
+  <div class="wasp-tablewrap">
+  <table class="wasp-table">
+    <caption>LOAF BREAKER und WASP CHOPPER im Vergleich</caption>
+    <thead><tr><th scope="col"><span class="sr">Merkmal</span></th><th scope="col">LOAF BREAKER 0.9.137</th><th scope="col">WASP CHOPPER</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Eigene Vocals</th><td>–</td><td>VOICE-Seite, bis 8 Stimmen, je 16 Slices, höchstens 2 Takte</td></tr>
+      <tr><th scope="row">Tempo der Stimme</th><td>–</td><td>Tempo-Erkennung, live auf das Track-Tempo gestreckt, Tonhöhe bleibt</td></tr>
+      <tr><th scope="row">Stimme im Pattern</th><td>–</td><td>Chops mit REC aufnehmen, 2 Takte, eigene Stimme pro Pattern</td></tr>
+      <tr><th scope="row">Slices am Gerät schneiden</th><td>–</td><td>Taste halten, Anfang und Ende drehen</td></tr>
+      <tr><th scope="row">Effekte auf der Stimme</th><td>–</td><td>die schwarzen Tasten auf der VOICE-Seite</td></tr>
+      <tr><th scope="row">Scratchen</th><td>–</td><td>Break und Stimme, fünf Bewegungen, auf Wunsch von Hand</td></tr>
+      <tr><th scope="row">STRETCH</th><td>HALF SPEED bis x0.25</td><td>bis 1/32, die Tonhöhe bleibt</td></tr>
+      <tr><th scope="row">Tonhöhe des Breaks</th><td>ändert sich mit dem Tempo</td><td>bleibt mit KEEP PITCH in jedem Tempo gleich</td></tr>
+      <tr><th scope="row">VOICE FX</th><td>–</td><td>eigener Tab: Slicer, Delay, acht Filter, Crush</td></tr>
+      <tr><th scope="row">Mitgelieferte Vocals</th><td>–</td><td>REGGAE (188 BPM), AUTOTUNE und DANCING (160 BPM)</td></tr>
+      <tr><th scope="row">Verzerrer</th><td>DRIVE, CRUNCH, TAPE, CLIP</td><td>dazu HOT DRIVE und LOUD DIST</td></tr>
+      <tr><th scope="row">Standard-Skin</th><td>RED</td><td>WASP, Gelb auf Schwarz</td></tr>
+      <tr><th scope="row">Startbild</th><td>LOAF LORD</td><td>WASP CHOPPER Graffiti mit Glitch</td></tr>
+      <tr><th scope="row">Tutorial</th><td>18 Schritte</td><td>entfernt, um Platz für neue Funktionen zu schaffen</td></tr>
+      <tr><th scope="row">Fernsteuerung „Studio“</th><td>ja</td><td>auf dem Gerät entfernt, um Platz zu sparen</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band dark" id="wasp-news" aria-labelledby="news-h">
+  <div class="in">
+  <h2 id="news-h">Update News</h2>
+  <div class="wasp-news">
+    <article class="wasp-upd wasp-upd-new">
+      <header><b>0.9.4.0</b><span>Beta · 26. Dezember 2026</span></header>
+      <ul>
+        <li><b>SCRATCH:</b> VNL halten und K1 ganz nach rechts drehen, schon wird der laufende Slice im Takt gescratcht. K3 wählt die Bewegung (BABY, CHIRP, TRANS, CUT), K4 das Tempo. Bei HAND drehst du die Platte selbst mit ALGORITHM.</li>
+        <li><b>STRETCH:</b> HLF halten und K1 weiter nach links drehen: 1/8, 1/16 oder 1/32. Der Klang bleibt fast stehen, die Tonhöhe bleibt.</li>
+        <li><b>Beides auch auf der Stimme:</b> Auf VOICE machen VNL und HLF dasselbe mit deinen Vocals.</li>
+        <li><b>KEEP PITCH:</b> Der Break behält seine Tonhöhe in jedem Tempo. Einschalten auf SOUNDS › BREAK mit K1 PITCH, ab Werk bleibt es wie bisher.</li>
+      </ul>
+    </article>
+    <details class="older"><summary>Frühere Versionen</summary>
+    <article class="wasp-upd">
+      <header><b>0.9.3.0</b><span>Beta · 25. Dezember 2026</span></header>
+      <ul>
+        <li><b>Slices am Gerät schneiden:</b> Im Stopp auf VOICE eine weiße Taste halten und K1 START oder K2 END drehen. Du hörst den Slice sofort, das FM-1 speichert den Schnitt von selbst.</li>
+        <li><b>KICKS und KICK KEYS sind fertig:</b> Sie sind kein Test mehr.</li>
+        <li><b>Repariert (von LOAF BREAKER übernommen):</b> Chains starten nach einem Stopp wieder im Takt, Drops in Chains landen auf ihrem Platz, KICK TONE setzt auch den PRE EQ zurück, ein eingebauter Kick klingt immer wie er selbst, auch nach einem kopierten.</li>
+        <li><b>Neue Anleitungen:</b> Das Handbuch gibt es jetzt auf Deutsch, die README und die Anleitung auch auf Englisch.</li>
+      </ul>
+    </article>
+    <article class="wasp-upd">
+      <header><b>0.9.2.0</b><span>Beta · 25. Dezember 2026</span></header>
+      <ul>
+        <li><b>Chops ins Pattern aufnehmen:</b> Auf VOICE REC drücken, dann PLAY, und auf den weißen Tasten spielen. Das Pattern merkt sich deine Chops über 2 Takte.</li>
+        <li><b>Jedes Pattern mit eigener Stimme:</b> Wechselt das Pattern, wechselt die Stimme mit. Kopieren, Rückgängig und SAVE gehen wie gewohnt.</li>
+        <li><b>Wieder löschen:</b> SEL halten und REC drücken nimmt die Stimme aus dem Pattern.</li>
+        <li><b>Behoben:</b> Den ganzen Break in SEQ um einen Schritt verschieben bringt Kick und Drums nicht mehr durcheinander.</li>
+      </ul>
+    </article>
+    <article class="wasp-upd">
+      <header><b>0.9.1.1</b><span>Beta · 23. Dezember 2026</span></header>
+      <ul>
+        <li><b>REV läuft leichter:</b> Rückwärts braucht die Stimme nur noch einen Bruchteil der Rechenzeit. Das soll Aussetzer bei langen Samples verhindern. Der Klang ist derselbe.</li>
+      </ul>
+    </article>
+    <article class="wasp-upd">
+      <header><b>0.9.1.0</b><span>Beta · 23. Dezember 2026</span></header>
+      <ul>
+        <li><b>Sicherer:</b> Die Seite VOICE berechnet ihre Wellenform jetzt anders. Eine mögliche Ursache für Abstürze ist damit weg.</li>
+        <li><b>Mehr Luft im Speicher:</b> Jede Stimme hat fest 16 Slices, so viele wie weiße Tasten. Deine Samples klingen wie vorher.</li>
+      </ul>
+    </article>
+    <details class="wasp-upd wasp-rel"><summary><b>0.9.0.9</b> <span>Beta · 23. Dezember 2026</span> <i>Das erste große Release</i></summary>
+      <p class="rel-lead">Das erste große Release. Alles, was seit dem Start dazugekommen ist, in einer Version.</p>
+      <div class="rel-groups">
+        <section><h3>Deine Vocals</h3><ul>
+          <li><b>Eigene Samples im Takt:</b> Bis zu 8 Stimmen, jede in 16 Slices auf den weißen Tasten. Das FM-1 streckt sie live auf dein Tempo, die Tonhöhe bleibt gleich.</li>
+          <li><b>Mitgeliefert:</b> REGGAE, AUTOTUNE und DANCING.</li>
+          <li><b>Effekte auf der Stimme:</b> Auf VOICE spielen die schwarzen Tasten Rolls, Reverse, Freeze, Half Speed, Bandstopp, Gate, Random, Filter und Dub auf der Stimme. Der Break läuft weiter.</li>
+          <li><b>Laut genug:</b> Alle Stimmen werden auf eine ähnliche Lautheit gebracht. K4 LEVEL regelt nach.</li>
+          <li><b>Farbige Wellenform:</b> leise Stellen orange, laute fast weiß, wie bei einem XDJ.</li>
+        </ul></section>
+        <section><h3>VOICE FX</h3><ul>
+          <li><b>Ein eigener Tab</b> neben VOICE: SLICER, DELAY, FILTER und CRUSH nur für die Stimme.</li>
+          <li><b>Acht Filter:</b> SWEEP, LOW CUT, BODY, CLEAR, DE-ESS, PHONE, MEGA und VOWEL. ALGORITHM wählt, K3 stellt die Stärke ein.</li>
+        </ul></section>
+        <section><h3>Sound</h3><ul>
+          <li><b>HOT DRIVE:</b> warme, schiefe Verzerrung mit Schub in den Mitten.</li>
+          <li><b>LOUD DIST:</b> eine harte Wand mit viel Gain und hellem Biss.</li>
+        </ul></section>
+        <section><h3>Der WASP-Look</h3><ul>
+          <li><b>Gelb auf Schwarz,</b> mit dem WASP CHOPPER Graffiti von DJ Poloch 23 beim Einschalten und beim Update.</li>
+          <li><b>Es regnet Wespen:</b> der Bildschirm-Effekt WASPS unter SYSTEM › SCREEN FX.</li>
+        </ul></section>
+        <section><h3>Sofort spielbereit</h3><ul>
+          <li><b>Ohne Fragen:</b> Einschalten, PLAY drücken, los. Alle Seiten gibt es im Modus EXPERT unter GLO › SETUP.</li>
+          <li><b>Jeder Tipp zählt:</b> Auch ganz kurze Tipps auf die weißen Tasten kommen an.</li>
+        </ul></section>
+        <section class="rel-beta"><h3>Was heißt Beta?</h3><p>Die Funktionen stehen, kleine Fehler kann es noch geben. Findest du einen, <a href="#melden">melde ihn hier</a>.</p></section>
+      </div>
+    </details>
+    </details>
+  </div>
+</div>
+</section>
+
+<section class="band yellow" id="wasp-flash" aria-labelledby="flash-h">
   <div class="in">
   <h2 id="flash-h">Aufs FM-1 spielen</h2>
   <ol class="wasp-howto">
@@ -940,6 +1106,7 @@ b.beta { font: 400 17px/1 "Jersey 10", sans-serif; }
   input[type=&quot;file&quot;] { color: var(--fg); font: inherit; }
   button.wasp2 { background: transparent !important; color: var(--fg) !important; border: 1px solid rgba(236,235,230,.25) !important; padding: 0 16px !important; min-height: 48px; margin: 8px 0 0; }
   button.wasp { background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 600 !important; font-size: 16px !important; padding: 0 20px !important; min-height: 48px; border: 0 !important; margin-right: 8px !important; }
+  button.wasp2 { border: 2px solid #77756a !important; }
   .pick label { color: var(--dim); font-weight: 500; }
   /* (23 Dec 2026) readable, the page&#x27;s own type, its parts told apart */
   @font-face { font-family: &quot;Hanken Grotesk&quot;; font-weight: 400; src: url(lib/hanken-grotesk-latin-400-normal.woff2) format(&quot;woff2&quot;); }
@@ -957,6 +1124,7 @@ b.beta { font: 400 17px/1 "Jersey 10", sans-serif; }
   footer { padding: 8px clamp(20px, 3vw, 32px) 24px !important; } footer .small { font-size: 14px !important; }
   #log { border-color: rgba(236,235,230,.16) !important; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 13px; }
   .lang { display: none !important; }
+  html body :is(#_, *) { border-radius: 0 !important; }
 &lt;/style&gt;
 
 &lt;/head&gt;
@@ -2326,125 +2494,8 @@ $(&quot;reportcopy&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
   <script>(() => { const f = document.getElementById("waspFlasher"), fit = () => { try { const d = f.contentDocument, h = Math.ceil(d.body.getBoundingClientRect().height); if (h > 100 && Math.abs(f.offsetHeight - h - 4) > 2) f.style.height = (h + 4) + "px"; } catch (e) {} }; f.addEventListener("load", () => { fit(); setInterval(fit, 700); try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {} }); })();</script>
 </div></section>
 
-<section class="band black" id="wasp-news" aria-labelledby="news-h">
-  <div class="in">
-<h2 id="news-h">Update News</h2>
-  <p class="wasp-lead">WASP CHOPPER ist in der Beta. Der Knopf „WASP-Firmware laden (neueste)“ holt immer die aktuelle Version.</p>
-  <div class="wasp-news">
-    <article class="wasp-upd wasp-upd-new">
-      <header><b>0.9.3.0</b><span>Beta · 25. Dezember 2026</span></header>
-      <ul>
-        <li><b>Slices am Gerät schneiden:</b> Im Stopp auf VOICE eine weiße Taste halten und K1 START oder K2 END drehen. Du hörst den Slice sofort, das FM-1 speichert den Schnitt von selbst.</li>
-        <li><b>KICKS und KICK KEYS sind fertig:</b> Sie sind kein Test mehr.</li>
-        <li><b>Repariert (von LOAF BREAKER übernommen):</b> Chains starten nach einem Stopp wieder im Takt, Drops in Chains landen auf ihrem Platz, KICK TONE setzt auch den PRE EQ zurück, ein eingebauter Kick klingt immer wie er selbst, auch nach einem kopierten.</li>
-        <li><b>Neue Anleitungen:</b> Das Handbuch gibt es jetzt auf Deutsch, die README und die Anleitung auch auf Englisch.</li>
-      </ul>
-    </article>
-    <article class="wasp-upd">
-      <header><b>0.9.2.0</b><span>Beta · 25. Dezember 2026</span></header>
-      <ul>
-        <li><b>Chops ins Pattern aufnehmen:</b> Auf VOICE REC drücken, dann PLAY, und auf den weißen Tasten spielen. Das Pattern merkt sich deine Chops über 2 Takte.</li>
-        <li><b>Jedes Pattern mit eigener Stimme:</b> Wechselt das Pattern, wechselt die Stimme mit. Kopieren, Rückgängig und SAVE gehen wie gewohnt.</li>
-        <li><b>Wieder löschen:</b> SEL halten und REC drücken nimmt die Stimme aus dem Pattern.</li>
-        <li><b>Behoben:</b> Den ganzen Break in SEQ um einen Schritt verschieben bringt Kick und Drums nicht mehr durcheinander.</li>
-      </ul>
-    </article>
-    <article class="wasp-upd">
-      <header><b>0.9.1.1</b><span>Beta · 23. Dezember 2026</span></header>
-      <ul>
-        <li><b>REV läuft leichter:</b> Rückwärts braucht die Stimme nur noch einen Bruchteil der Rechenzeit. Das soll Aussetzer bei langen Samples verhindern. Der Klang ist derselbe.</li>
-      </ul>
-    </article>
-    <article class="wasp-upd">
-      <header><b>0.9.1.0</b><span>Beta · 23. Dezember 2026</span></header>
-      <ul>
-        <li><b>Sicherer:</b> Die Seite VOICE berechnet ihre Wellenform jetzt anders. Eine mögliche Ursache für Abstürze ist damit weg.</li>
-        <li><b>Mehr Luft im Speicher:</b> Jede Stimme hat fest 16 Slices, so viele wie weiße Tasten. Deine Samples klingen wie vorher.</li>
-      </ul>
-    </article>
-    <details class="wasp-upd wasp-rel"><summary><b>0.9.0.9</b> <span>Beta · 23. Dezember 2026</span> <i>Das erste große Release</i></summary>
-      <p class="rel-lead">Das erste große Release. Alles, was seit dem Start dazugekommen ist, in einer Version.</p>
-      <div class="rel-groups">
-        <section><h3>Deine Vocals</h3><ul>
-          <li><b>Eigene Samples im Takt:</b> Bis zu 8 Stimmen, jede in 16 Slices auf den weißen Tasten. Das FM-1 streckt sie live auf dein Tempo, die Tonhöhe bleibt gleich.</li>
-          <li><b>Mitgeliefert:</b> REGGAE, AUTOTUNE und DANCING.</li>
-          <li><b>Effekte auf der Stimme:</b> Auf VOICE spielen die schwarzen Tasten Rolls, Reverse, Freeze, Half Speed, Bandstopp, Gate, Random, Filter und Dub auf der Stimme. Der Break läuft weiter.</li>
-          <li><b>Laut genug:</b> Alle Stimmen werden auf eine ähnliche Lautheit gebracht. K4 LEVEL regelt nach.</li>
-          <li><b>Farbige Wellenform:</b> leise Stellen orange, laute fast weiß, wie bei einem XDJ.</li>
-        </ul></section>
-        <section><h3>VOICE FX</h3><ul>
-          <li><b>Ein eigener Tab</b> neben VOICE: SLICER, DELAY, FILTER und CRUSH nur für die Stimme.</li>
-          <li><b>Acht Filter:</b> SWEEP, LOW CUT, BODY, CLEAR, DE-ESS, PHONE, MEGA und VOWEL. ALGORITHM wählt, K3 stellt die Stärke ein.</li>
-        </ul></section>
-        <section><h3>Sound</h3><ul>
-          <li><b>HOT DRIVE:</b> warme, schiefe Verzerrung mit Schub in den Mitten.</li>
-          <li><b>LOUD DIST:</b> eine harte Wand mit viel Gain und hellem Biss.</li>
-        </ul></section>
-        <section><h3>Der WASP-Look</h3><ul>
-          <li><b>Gelb auf Schwarz,</b> mit dem WASP CHOPPER Graffiti von DJ Poloch 23 beim Einschalten und beim Update.</li>
-          <li><b>Es regnet Wespen:</b> der Bildschirm-Effekt WASPS unter SYSTEM › SCREEN FX.</li>
-        </ul></section>
-        <section><h3>Sofort spielbereit</h3><ul>
-          <li><b>Ohne Fragen:</b> Einschalten, PLAY drücken, los. Alle Seiten gibt es im Modus EXPERT unter GLO › SETUP.</li>
-          <li><b>Jeder Tipp zählt:</b> Auch ganz kurze Tipps auf die weißen Tasten kommen an.</li>
-        </ul></section>
-        <section class="rel-beta"><h3>Was heißt Beta?</h3><p>Die Funktionen stehen, kleine Fehler kann es noch geben. Findest du einen, <a href="#melden">melde ihn hier</a>.</p></section>
-      </div>
-    </details>
-  </div>
-</div>
-</section>
 
 
-
-<details class="fold"><summary><b>Alle Funktionen</b><span>und der Vergleich mit LOAF BREAKER</span></summary>
-<section class="band black" id="wasp-diff" aria-labelledby="diff-h"><div class="in">
-  <h2 id="diff-h">Was in WASP CHOPPER steckt</h2>
-  <p class="wasp-lead">Gechoppte Breaks, Hardcore-Kicks, Drums, Sequencer, BRK SEQ, CHAOS, Songs und eine Effektkette. Und das hier:</p>
-  <div class="f-voice">
-    <img data-in="-2" src="media/shot_voice.png" width="240" height="240" alt="Bildschirm: die VOICE-Seite mit 16 Slices">
-    <div>
-      <h3>Eigene Vocals, im Takt gestreckt</h3>
-      <p>Die Webseite erkennt das Tempo deiner Stimme und schneidet sie an den Silben in 16 Slices. Das FM-1 streckt sie live auf das Tempo des Tracks, die Tonhöhe bleibt gleich.</p>
-      <p>Mit REC nimmst du deine Chops ins Pattern auf. Jedes Pattern kann seine eigene Stimme haben.</p>
-      <svg viewBox="0 0 240 150" role="img" aria-label="Schema: eine Stimme mit 150 BPM wird auf 170 BPM gestreckt; ihre Silben landen auf dem neuen Raster, die Tonhöhe bleibt">
-        <g stroke="#3a3a34"><path d="M10 20v50M40 20v50M70 20v50M100 20v50M130 20v50M160 20v50M190 20v50M220 20v50"/><path d="M10 85v50M36.5 85v50M63 85v50M89.5 85v50M116 85v50M142.5 85v50M169 85v50M195.5 85v50M222 85v50"/></g>
-        <text x="10" y="14" fill="#a9a8a1" font-size="10" font-family="'Hanken Grotesk', sans-serif">Stimme, 150 BPM</text>
-        <text x="10" y="148" fill="#a9a8a1" font-size="10" font-family="'Hanken Grotesk', sans-serif">Track, 170 BPM · gleiche Tonhöhe</text>
-        <g fill="none" stroke="#fbd200" stroke-width="2"><path d="M10 45c4-18 8 18 12 0s8-14 12 0M70 45c4-20 8 20 12 0s8-14 12 0s6-10 10 0M130 45c4-18 8 18 12 0s8-12 12 0M190 45c4-20 8 20 12 0s6-12 10 0"/>
-        <path d="M10 110c3.5-18 7 18 10.5 0s7-14 10.5 0M63 110c3.5-20 7 20 10.5 0s7-14 10.5 0s5-10 9 0M116 110c3.5-18 7 18 10.5 0s7-12 10.5 0M169 110c3.5-20 7 20 10.5 0s5-12 9 0"/></g>
-        <g stroke="#85847d" stroke-dasharray="3 3"><path d="M10 72L10 83M70 72L63 83M130 72L116 83M190 72L169 83"/></g>
-      </svg>
-    </div>
-  </div>
-  <div class="f-row">
-    <article><img data-shot="voicefx" src="media/shot_voicefx.png" width="240" height="240" alt="Bildschirm: der Tab VOICE FX">
-      <div><h3>VOICE FX</h3><p>Ein eigener Tab neben VOICE mit Slicer, Delay, acht Filtern und Crush für die Stimme. Die Wellenform färbt sich nach der Lautstärke.</p></div></article>
-    <article><img src="media/shot_hot.png" width="240" height="240" alt="Bildschirm: HOT DRIVE im Effekt-Slot">
-      <div><h3>HOT DRIVE und LOUD DIST</h3><p>HOT DRIVE: zwei warme, schiefe Stufen mit Schub in den Mitten, im Geist des Electribe 2. LOUD DIST: eine harte Wand mit viel Gain und hellem Biss.</p></div></article>
-  </div>
-  <div class="wasp-tablewrap">
-  <table class="wasp-table">
-    <caption>LOAF BREAKER und WASP CHOPPER im Vergleich</caption>
-    <thead><tr><th scope="col"><span class="sr">Merkmal</span></th><th scope="col">LOAF BREAKER 0.9.137</th><th scope="col">WASP CHOPPER</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Eigene Vocals</th><td>–</td><td>VOICE-Seite, bis 8 Stimmen, je 16 Slices, höchstens 2 Takte</td></tr>
-      <tr><th scope="row">Tempo der Stimme</th><td>–</td><td>Tempo-Erkennung, live auf das Track-Tempo gestreckt, Tonhöhe bleibt</td></tr>
-      <tr><th scope="row">Stimme im Pattern</th><td>–</td><td>Chops mit REC aufnehmen, 2 Takte, eigene Stimme pro Pattern</td></tr>
-      <tr><th scope="row">Slices am Gerät schneiden</th><td>–</td><td>Taste halten, Anfang und Ende drehen</td></tr>
-      <tr><th scope="row">Effekte auf der Stimme</th><td>–</td><td>die schwarzen Tasten auf der VOICE-Seite</td></tr>
-      <tr><th scope="row">VOICE FX</th><td>–</td><td>eigener Tab: Slicer, Delay, acht Filter, Crush</td></tr>
-      <tr><th scope="row">Mitgelieferte Vocals</th><td>–</td><td>REGGAE (188 BPM), AUTOTUNE und DANCING (160 BPM)</td></tr>
-      <tr><th scope="row">Verzerrer</th><td>DRIVE, CRUNCH, TAPE, CLIP</td><td>dazu HOT DRIVE und LOUD DIST</td></tr>
-      <tr><th scope="row">Standard-Skin</th><td>RED</td><td>WASP, Gelb auf Schwarz</td></tr>
-      <tr><th scope="row">Startbild</th><td>LOAF LORD</td><td>WASP CHOPPER Graffiti mit Glitch</td></tr>
-      <tr><th scope="row">Tutorial</th><td>18 Schritte</td><td>entfernt, um Platz für neue Funktionen zu schaffen</td></tr>
-      <tr><th scope="row">Fernsteuerung „Studio“</th><td>ja</td><td>auf dem Gerät entfernt, um Platz zu sparen</td></tr>
-    </tbody>
-  </table>
-  </div>
-</div></section>
-</details>
 <details class="fold"><summary><b>Video</b><span>WASP CHOPPER in Aktion</span></summary>
 <section class="band black vid" id="video" aria-labelledby="vid-h">
   <div class="in">
@@ -2470,7 +2521,7 @@ $(&quot;reportcopy&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
     <p class="wasp-lead">Die Beta wird mit jeder Meldung besser. Schreib kurz, was du gemacht hast und was passiert ist.</p>
     <div class="me-form">
       <label>Wo?<select id="meWhere"><option>Auf dem FM-1</option><option>Im Emulator</option><option>Voice Chop oder FX-Rack</option><option>Beim Aufspielen oder Sichern</option><option>Webseite</option></select></label>
-      <label>Version auf dem Startbild (falls FM-1)<input type="text" id="meVer" placeholder="0.9.3.0 BETA" maxlength="40"></label>
+      <label>Version auf dem Startbild (falls FM-1)<input type="text" id="meVer" placeholder="0.9.4.0 BETA" maxlength="40"></label>
       <label class="wide">Was ist passiert?<textarea id="meWhat" rows="5" maxlength="4000" placeholder="Zum Beispiel: Auf VOICE FX den Filter VOWEL gewählt, REV gehalten, dann setzt der Ton aus."></textarea></label>
       <p class="wide me-facts">Das kommt automatisch dazu: <output id="meFacts"></output></p>
       <div class="wide cta"><a class="btn1" id="meGo" href="https://github.com/polo317-wav/wasp-chopper/issues/new" target="_blank" rel="noopener">Auf GitHub melden</a><button type="button" class="btn2" id="meCopy">Text kopieren</button></div>
@@ -2480,10 +2531,14 @@ $(&quot;reportcopy&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
   </div>
 </section>
 </details>
+<section class="band black" id="wasptribe" aria-labelledby="tr-h"><div class="in">
+  <h2 id="tr-h">WASPTRIBE</h2>
+  <p>Meine andere Firmware, für die <b>Korg Electribe 2 Sampler</b>. Aktuell ist Version <b id="tr-v">0.3.1.8</b> (Alpha).</p>
+  <div class="cta"><a class="btn1" href="https://polo317-wav.github.io/wasp-Tribe-/">WASPTRIBE ansehen</a><a class="btn2" href="https://github.com/polo317-wav/wasp-Tribe-">Zu WASPTRIBE auf GitHub</a></div>
+</div></section>
 <footer class="foot"><div class="in">
   <p><b>WASP CHOPPER</b> ist von DJ Poloch 23 und baut auf der Arbeit anderer auf:</p>
   <ul><li><a href="https://github.com/FLEXOR-R/loaf-breaker">LOAF BREAKER</a> von FLEXOR</li><li><a href="https://github.com/profikid/fm1-break-choppah">CHOPPAH</a> von Laurens Profittlich</li><li><a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> von Charles Vestal</li><li><a href="https://github.com/hugelton/felucca-bsp">felucca-bsp</a> von Leo Kuroshita</li></ul>
-  <p>Auch von mir: <a href="https://polo317-wav.github.io/wasp-Tribe-/">Wasptribe</a> <b id="tr-v">0.3.0.5</b>, Firmware für die Korg Electribe 2 Sampler.</p>
   <p>MPL-2.0, ohne Gewähr. Nicht verbunden mit M-VAVE. <a href="https://github.com/polo317-wav/wasp-chopper">Quellcode auf GitHub</a></p>
 </div></footer>
 
@@ -5540,7 +5595,7 @@ const SICH = (() => {
 })();
 /* ---------------------------------------------------------------- a fault told (section #melden): a GitHub issue filled in, or its text to copy */
 const MELDEN = (() => {
-  const $ = (id) => document.getElementById(id), L = (de, en) => (window.WASP_LANG === "en" ? en : de), VER = "0.9.3.0";
+  const $ = (id) => document.getElementById(id), L = (de, en) => (window.WASP_LANG === "en" ? en : de), VER = "0.9.4.0";
   const ISSUES = "https://github.com/polo317-wav/wasp-chopper/issues/new";
   function browser() {
     const u = navigator.userAgent, m = /(Edg|OPR|Firefox|CriOS|FxiOS|Chrome)\/(\d+)/.exec(u) || /(Version)\/([\d.]+).*Safari/.exec(u);
@@ -5724,7 +5779,6 @@ const FIRMWARES = {
                             credit: "von DJ Poloch 23 · basiert auf LOAF BREAKER 0.9.137 von FLEXOR, das auf CHOPPAH aufbaut (MPL-2.0, Quelle: github.com/FLEXOR-R/loaf-breaker)." } };
 const FIRMWARE = "loaf";
 const STORE_KEY = FIRMWARES[FIRMWARE].store;
-document.querySelector("header h1").textContent = FIRMWARES[FIRMWARE].name;
 document.title = FIRMWARES[FIRMWARE].name + " im Browser";
 if (FIRMWARES[FIRMWARE].credit) document.getElementById("fwcredit").textContent = FIRMWARES[FIRMWARE].credit;
 
@@ -6338,6 +6392,70 @@ $("reset").addEventListener("click", () => {
  * German of the English ones. The switch (top right) puts each text node in the language picked; what the page writes later is caught too */
 (() => {
 const EN = {
+/* the page in Wasptribe's look, 0.9.4.0 */
+"Menü der Seite": "Page menu",
+"echte Firmware": "the real firmware",
+"Tasten": "Keys",
+"mitspielen": "play along",
+"deine Stimme": "your voice",
+"das ist neu": "what is new",
+"per USB": "over USB",
+"in Aktion": "in action",
+"nur im Browser": "in the browser only",
+"auf GitHub": "on GitHub",
+"Aufspielen": "Install",
+"Das WASP Graffiti von DJ Poloch 23 in Pixeln": "The WASP graffiti by DJ Poloch 23 in pixels",
+"Hardcore-Kicks, gechoppte Breaks und deine eigene Stimme für das M‑VAVE FM‑1. Im Browser spielbar.": "Hardcore kicks, chopped breaks and your own voice for the M‑VAVE FM‑1. Playable in your browser.",
+"Im Browser spielen": "Play in the browser",
+"Die Stimme als Wellenform in 16 Slices": "The voice as a waveform in 16 slices",
+"Ruf was rein": "Shout something",
+"Die Seite schneidet deine Stimme in 16 Slices, das FM-1 streckt sie live auf dein Tempo.": "The page cuts your voice into 16 slices, the FM-1 stretches them live to your tempo.",
+"Ein Plattenteller mit der Wespe auf dem Label": "A turntable with the wasp on the label",
+"Im Takt scratchen": "Scratch in time",
+"Eine Taste halten und der Break liegt auf dem Plattenteller. Loslassen, und er ist wieder auf dem Beat.": "Hold a key and the break is on the turntable. Let go, and it is back on the beat.",
+"Die Wellenform einer Kick mit HOT DRIVE": "The waveform of a kick with HOT DRIVE",
+"Hart verzerren": "Distort it hard",
+"HOT DRIVE schiebt in den Mitten, LOUD DIST ist die harte Wand.": "HOT DRIVE pushes the mids, LOUD DIST is the hard wall.",
+"Das FM-1 in Pixeln": "The FM-1 in pixels",
+"Direkt hier drunter wartet der Emulator.": "The emulator is waiting right below.",
+"Hinweis zur Beta": "About the beta",
+"Beta 0.9.4.0: Die Firmware wird noch getestet": "Beta 0.9.4.0: the firmware is still being tested",
+"WASP CHOPPER ist von DJ Poloch 23 und baut auf LOAF BREAKER von FLEXOR auf. Die Funktionen stehen, kleine Fehler kann es noch geben. Ausprobieren im Browser ist gefahrlos.": "WASP CHOPPER is by DJ Poloch 23 and builds on LOAF BREAKER by FLEXOR. The features are in place, small bugs are still possible. Trying it in the browser is safe.",
+"Das ist neu": "What is new",
+"WASP CHOPPER kann alles, was LOAF BREAKER am Gerät kann, bis auf Tutorial und Studio. Das hier kommt dazu.": "WASP CHOPPER does everything LOAF BREAKER does on the device, except the tutorial and Studio. This comes on top.",
+"So geht's:": "How to:",
+"Deine Stimme": "Your voice",
+"Bis zu acht eigene Vocals, jedes in 16 Slices auf den weißen Tasten. Das FM-1 streckt sie live auf dein Tempo, die Tonhöhe bleibt.": "Up to eight vocals of your own, each in 16 slices on the white keys. The FM-1 stretches them live to your tempo, the pitch stays.",
+"Seit 0.9.0.9": "Since 0.9.0.9",
+"Neu in 0.9.4.0": "New in 0.9.4.0",
+"Bildschirm: SCRATCH mit Plattenteller, MOVE und RATE": "Screen: SCRATCH with the turntable, MOVE and RATE",
+"Scratcht den Slice, der gerade läuft, im Takt. Der Break läuft stumm weiter und ist nach dem Loslassen wieder auf dem Beat.": "Scratches the slice that is playing, in time. The break runs on silently and is back on the beat when you let go.",
+"VNL halten, K1 ganz nach rechts. K3 wählt die Bewegung, K4 das Tempo. Bei HAND drehst du die Platte mit ALGORITHM.": "Hold VNL, K1 all the way right. K3 picks the move, K4 the speed. With HAND you turn the record with ALGORITHM.",
+"Bildschirm: STRETCH mit 1/8": "Screen: STRETCH at 1/8",
+"Hält den Klang fast an, ohne dass er tiefer wird. Gut für den Moment vor dem Drop.": "All but stops the sound without lowering it. Good for the moment before the drop.",
+"HLF halten und K1 nach links drehen, bis 1/8, 1/16 oder 1/32.": "Hold HLF and turn K1 left, to 1/8, 1/16 or 1/32.",
+"Ein eigener Tab nur für die Stimme: Slicer, Delay, acht Filter und Crush.": "A tab of its own for the voice: slicer, delay, eight filters and crush.",
+"ALGORITHM wählt den Filter, K3 stellt ein, wie stark er wirkt.": "ALGORITHM picks the filter, K3 sets how strong it is.",
+"Zwei Verzerrer für die Effektkette. HOT DRIVE ist warm und schiebt in den Mitten, LOUD DIST ist eine harte Wand mit hellem Biss.": "Two distortions for the effect chain. HOT DRIVE is warm and pushes the mids, LOUD DIST is a hard wall with a bright bite.",
+"FX drücken und PRESETS drehen, hinter CLIP kommen beide.": "Press FX and turn PRESETS, both come after CLIP.",
+"Scratchen": "Scratching",
+"Break und Stimme, fünf Bewegungen, auf Wunsch von Hand": "break and voice, five moves, by hand if you like",
+"HALF SPEED bis x0.25": "HALF SPEED down to x0.25",
+"bis 1/32, die Tonhöhe bleibt": "down to 1/32, the pitch stays",
+"Tonhöhe des Breaks": "The break's pitch",
+"ändert sich mit dem Tempo": "changes with the tempo",
+"bleibt mit KEEP PITCH in jedem Tempo gleich": "stays the same at any tempo with KEEP PITCH",
+"Beta · 26. Dezember 2026": "Beta · 26 December 2026",
+"Frühere Versionen": "Earlier versions",
+"VNL halten und K1 ganz nach rechts drehen, schon wird der laufende Slice im Takt gescratcht. K3 wählt die Bewegung (BABY, CHIRP, TRANS, CUT), K4 das Tempo. Bei HAND drehst du die Platte selbst mit ALGORITHM.": "Hold VNL and turn K1 all the way right, and the slice playing is scratched in time. K3 picks the move (BABY, CHIRP, TRANS, CUT), K4 the speed. With HAND you turn the record yourself, with ALGORITHM.",
+"HLF halten und K1 weiter nach links drehen: 1/8, 1/16 oder 1/32. Der Klang bleibt fast stehen, die Tonhöhe bleibt.": "Hold HLF and turn K1 further left: 1/8, 1/16 or 1/32. The sound all but stands still, its pitch stays.",
+"Beides auch auf der Stimme:": "Both on the voice too:",
+"Auf VOICE machen VNL und HLF dasselbe mit deinen Vocals.": "On VOICE, VNL and HLF do the same to your vocals.",
+"Der Break behält seine Tonhöhe in jedem Tempo. Einschalten auf SOUNDS › BREAK mit K1 PITCH, ab Werk bleibt es wie bisher.": "The break keeps its pitch at any tempo. Switch it on at SOUNDS › BREAK with K1 PITCH; from the factory it stays as before.",
+"Meine andere Firmware, für die": "My other firmware, for the",
+". Aktuell ist Version": ". The current version is",
+"WASPTRIBE ansehen": "See WASPTRIBE",
+"Zu WASPTRIBE auf GitHub": "WASPTRIBE on GitHub",
 /* bar, stage */
 "Menü": "Menu", "Funktionen": "Features", "Aufs FM-1 spielen": "Install on FM-1", "Auf dieser Seite": "On this page", "Sprache": "Language",
 "von DJ Poloch 23 · basiert auf LOAF BREAKER 0.9.137 von FLEXOR, das auf CHOPPAH aufbaut (MPL-2.0, Quelle: github.com/FLEXOR-R/loaf-breaker).": "by DJ Poloch 23 · based on LOAF BREAKER 0.9.137 by FLEXOR, which builds on CHOPPAH (MPL-2.0, source: github.com/FLEXOR-R/loaf-breaker).",
@@ -6711,93 +6829,130 @@ new MutationObserver((ms) => { for (const m of ms) { if (m.type === "childList")
 })();
 </script>
 <script>
-/* WASP CHOPPER, the page's own moving parts: the FM-1 as pixel art you can turn, the button that plays the voice, the folds.
- * The FM-1 is a sprite stack (a technique from danielwh2/sprite-stacking, MIT): flat slices from the ground up, each turned
- * by the same angle, squashed for the camera's pitch and lifted a pixel; every picture is worked out pixel by pixel. */
+/* WASP CHOPPER, the page's own moving parts, as on Wasptribe's page: the bar that names the section, MENU's list, the button that plays the voice, the folds */
 {
-const $ = (s) => document.querySelector(s), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cv = $("#fm"), g = cv.getContext("2d"), W = 154, L = 100, H = 12, Q = .72, K = .15;
-const rgb = (c) => 0xff000000 | (c & 255) << 16 | c & 0xff00 | c >> 16, vox = new Uint32Array(W * L * H);
-const X = (x) => Math.round(x * K + 2), Y = (y) => Math.round(y * K + 2);           // the panel's own measures (1000 x 640)
-function box(x, y, w, h, z0, z1, c, r = 0) {
-  c = rgb(c);
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const a = Math.max(r - i - .5, i + .5 - w + r, 0), b = Math.max(r - j - .5, j + .5 - h + r, 0);
-    if (a * a + b * b <= r * r || !r) for (let z = z0; z <= z1; z++) vox[(z * L + y + j) * W + x + i] = c;
-  }
-}
-const wipe = (x, y, w, h, z0, z1) => { for (let z = z0; z <= z1; z++) for (let j = 0; j < h; j++) vox.fill(0, (z * L + y + j) * W + x, (z * L + y + j) * W + x + w); };
-// the shell, its lighter edge, the trays
-box(2, 2, 150, 96, 0, 4, 0x211e18, 7); box(2, 2, 150, 96, 5, 5, 0x7a7364, 7); box(2, 2, 150, 96, 6, 6, 0x7a7364, 7); box(3, 3, 148, 94, 6, 6, 0x474237, 6);
-box(X(36), Y(340), 139, 41, 6, 6, 0x17140f, 3); box(X(568), Y(160), 60, 21, 6, 6, 0x17140f, 3); box(X(58), Y(258), 32, 9, 6, 6, 0x17140f, 2);
-// knobs with their marks
-for (const [x, y] of [[105, 100], [215, 100], [105, 205], [215, 205], [610, 100], [714, 100], [818, 100], [922, 100]]) {
-  const a = X(x) - 4, b = Y(y) - 4; box(a, b, 8, 8, 7, 9, 0x17140f, 4); box(a, b, 8, 8, 10, 10, 0x2b2720, 4); box(a + 3, b + 1, 2, 3, 10, 10, 0xfbd200);
-}
-const btn = (x, y, w, h, c) => { box(X(x), Y(y), w, h, 7, 7, c, 1); };
-btn(72, 268, 13, 6, 0x7a7364); btn(170, 268, 13, 6, 0x7a7364);
-for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) btn(582 + i * 63, 174 + r * 62, 8, 7, r && i === 4 ? 0xfbd200 : r && i === 5 ? 0xff7332 : 0x7a7364);
-// keys: 16 below, 11 above; a key held goes down and lights up
-const PIT = 904 / 16, keys = [...Array.from({ length: 16 }, (_, i) => [X(48 + i * PIT + 8), Y(456), 7, 21]), ...[0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14].map((a) => [X(48 + (a + 1) * PIT - 22), Y(356), 7, 13])];
-const lit = new Float32Array(27);
-function key(i) {
-  const [x, y, w, h] = keys[i], on = lit[i] > .25, up = i < 16; wipe(x, y, w, h, 7, 9);
-  if (on) box(x, y, w, h, 7, 8, up ? 0xfbd200 : 0xff7332, 3); else { box(x, y, w, h, 7, 8, up ? 0xb8b19e : 0x7a7364, 3); box(x, y, w, h, 9, 9, up ? 0xecebe6 : 0xb8b19e, 3); }
-}
-for (let i = 0; i < 27; i++) key(i);
-// the screen: his graffiti; the voice's waveform while it plays
-const SX = X(418) - 17, SY = Y(162) - 17, S = 30; box(SX, SY, 34, 34, 7, 7, 0x000000, 3);
-let logo = null;
-function screen(t) {
-  const at = (7 * L + SY + 2) * W + SX + 2;
-  if (t === null) { if (logo) for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) vox[at + y * W + x] = logo[y * S + x]; return; }
-  for (let x = 0; x < S; x++) { const n = x >> 1, h = 1 + Math.abs(Math.sin(n * 2.3) * Math.cos(n * .9 + 1)) * 11, now = Math.floor(t * 8) % 15 === n;
-    for (let y = 0; y < S; y++) vox[at + y * W + x] = rgb(Math.abs(y - 15) < h && x % 2 === 0 ? (now ? 0xffffff : 0xfbd200) : now ? 0x3f3200 : 0); }
-}
-const pic = new Image(); pic.onload = () => {
-  const c = document.createElement("canvas"); c.width = c.height = S; const q = c.getContext("2d", { willReadFrequently: true }); q.imageSmoothingQuality = "high"; q.drawImage(pic, 0, 0, S, S);
-  logo = new Uint32Array(q.getImageData(0, 0, S, S).data.buffer).map((p) => { const m = Math.max(p & 255, p >> 8 & 255); return m < 70 ? rgb(0) : (p >> 8 & 255) < 150 && (p & 255) > 170 ? rgb(0xff7332) : m < 160 ? rgb(0x8a6e00) : rgb(0xfbd200); }); screen(null); draw();
-}; pic.src = cv.dataset.screen;
+const $ = (s) => document.querySelector(s);
+/* the bar on top is the firmware's title band: it names the section you are in, dark on yellow and yellow on dark; MENU opens the list */
+{ const list = $("#mlist"), rows = [...list.querySelectorAll("a")], bar = $(".top"), parts = rows.map((a) => { const e = $(a.hash); return e.closest("details.fold") ?? e; });
+  rows.forEach((a, i) => a.parentNode.style.setProperty("--i", i));
+  let at = -2, due = false;
+  const where = () => { const y = innerHeight * .4, i = parts.findLastIndex((e) => e.getBoundingClientRect().top < y); $("#barAt").textContent = i < 0 ? "" : rows[i].firstChild.textContent; if (i === at) return; at = i; rows.forEach((a, k) => a.toggleAttribute("aria-current", k === i)); };
+  const ground = () => bar.classList.toggle("lit", !document.elementsFromPoint(innerWidth / 2, 60).some((e) => e.matches(".tour, .yellow")));
+  const look = () => { due = false; where(); ground(); }, ask = () => { if (!due) { due = true; requestAnimationFrame(look); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); look();
+  $("#mopen").onclick = () => { list.showModal(); rows[Math.max(0, at)].focus(); }; $("#mexit").onclick = () => list.close();
+  list.onclick = (e) => { if (e.target === list || e.target.closest("a")) list.close(); };
+  list.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); rows[(rows.indexOf(document.activeElement) + d + rows.length) % rows.length].focus(); } }; }
 
-const n = Math.ceil(Math.hypot(W, L)) + 2, h = Math.ceil(n * Q) + H + 2; cv.width = n; cv.height = h;
-const im = g.createImageData(n, h), o = new Uint32Array(im.data.buffer);
-let turn = -.42, spin = 0, drag = null, seen = true, playing = null, last = 0;
-function draw() {
-  const C = Math.cos(turn), Z = Math.sin(turn); o.fill(0);
-  for (let y = 0; y < h; y++) for (let x = 0; x < n; x++) for (let z = H - 1; z >= 0; z--) {   // the top slice first, stop at the first hit
-    const a = x - (n - 1) / 2, b = (y - (h - 2 - n * Q / 2) + z) / Q, u = Math.round(C * a + Z * b + (W - 1) / 2), v = Math.round(-Z * a + C * b + (L - 1) / 2);
-    if (u >= 0 && u < W && v >= 0 && v < L) { const p = vox[(z * L + v) * W + u]; if (p) { o[y * n + x] = p; break; } }
-  }
-  g.putImageData(im, 0, 0);
-}
-// whole device pixels only, or the squares come out uneven
-const fit = () => { const d = devicePixelRatio || 1, w = cv.parentNode.clientWidth, m = Math.max(1, Math.floor(Math.min(w, 760) * d / n)); cv.style.width = n * m / d + "px";
-  const art = $(".hero-art"), aw = innerWidth > 820 ? Math.min(innerWidth * .4, innerHeight * .64, 690) : Math.min(innerWidth * .7, innerHeight * .37); art.style.width = 172 * Math.max(1, Math.floor(aw * d / 172)) / d + "px"; };
-addEventListener("resize", fit); fit(); draw();
-const SEQ = [0, 1, 4, 3, 8, 9, 4, 11, 0, 4, 2, 4, 8, 12, 14, 12]; let beat = -1;
-function frame(ms) {
-  if (!seen) return; requestAnimationFrame(frame); if (ms - last < 62) return; const dt = Math.min(.2, (ms - last) / 1000); last = ms;   // sixteen pictures a second
-  if (drag === null) { spin *= Math.exp(-dt * 3); turn += spin * dt; if (!calm && Math.abs(spin) < .05) turn += (-.42 + Math.sin(ms / 2600) * .3 - turn) * Math.min(1, dt * 1.2); }
-  if (playing !== null) { const t = (ms - playing) / 1000, b = Math.floor(t * 170 / 60 * 4) % 16; if (b !== beat) { beat = b; lit[SEQ[b]] = 1; if (b % 3 === 0) lit[16 + b * 7 % 11] = 1; } screen(t); }
-  for (let i = 0; i < 27; i++) if (lit[i] > 0) { lit[i] = Math.max(0, lit[i] - dt * 6); key(i); }
-  draw();
-}
-new IntersectionObserver((e) => { const was = seen; seen = e[e.length - 1].isIntersecting; if (seen && !was) requestAnimationFrame(frame); }).observe(cv); requestAnimationFrame(frame);
-cv.addEventListener("pointerdown", (e) => { drag = e.clientX; spin = 0; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } });
-cv.addEventListener("pointermove", (e) => { if (drag === null) return; const d = (e.clientX - drag) * .009; drag = e.clientX; turn -= d; spin = -d * 25; });
-for (const k of ["pointerup", "pointercancel"]) cv.addEventListener(k, () => { drag = null; });
-cv.addEventListener("keydown", (e) => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); spin = d * 2; } });
-
-/* the voice from the first picture: the same player as the keys further down */
-const hero = $("#heroPlay"), play = $("#taPlay");
-hero.addEventListener("click", () => play.click());
-new MutationObserver(() => { const on = !/^(Abspielen|Play)$/.test(play.textContent.trim()); if (on === (playing !== null)) return; playing = on ? performance.now() : null; hero.setAttribute("aria-pressed", on); if (!on) { screen(null); draw(); } }).observe(play, { childList: true, characterData: true, subtree: true });
+/* the voice from the first picture: the same player as the keys further down; the relief shows its waveform meanwhile (film.js) */
+{ const hero = $("#heroPlay"), play = $("#taPlay"); window.waspPlaying = null;
+  hero.addEventListener("click", () => play.click());
+  new MutationObserver(() => { const on = !/^(Abspielen|Play)$/.test(play.textContent.trim()); if (on === (window.waspPlaying !== null)) return; window.waspPlaying = on ? performance.now() : null; hero.setAttribute("aria-pressed", on); }).observe(play, { childList: true, characterData: true, subtree: true }); }
 
 /* a link into a fold opens it */
 const open = (id) => { const f = id && document.getElementById(id)?.closest("details.fold"); if (f && !f.open) { f.open = true; return f; } };
-addEventListener("click", (e) => { const a = e.target.closest?.('a[href^="#"]'); if (a) { open(a.hash.slice(1)); if (a.closest(".top details")) $(".top details").open = false; } }, true);
+addEventListener("click", (e) => { const a = e.target.closest?.('a[href^="#"]'); if (a) open(a.hash.slice(1)); }, true);
 addEventListener("hashchange", () => open(location.hash.slice(1))); if (open(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
 for (const f of document.querySelectorAll("details.fold")) f.addEventListener("toggle", () => dispatchEvent(new Event("resize")));
+}
+/* The film on top, as on Wasptribe's page: the display as a relief. Every lit pixel of a page stands up as a block, in WebGL without
+ * a library; scrolling turns one page into the next, a finger or the mouse presses the blocks down. The pages: media/film (drawn by
+ * src/film_pages.py), a strip of pictures each. Without WebGL 2, or when less motion is asked for, the page keeps its still hero */
+{
+const tour = document.getElementById("tour"), cv = document.getElementById("swarm"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gl = calm ? null : cv.getContext("webgl2", { alpha: false, antialias: true });
+/* each page's strip: its name, its pictures, which of them at a time t (seconds; b: the 16ths at 170 BPM) */
+const PAGES = [["graffiti", 1, () => 0], ["voice", 16, (t, b) => [0, 1, 2, 3, 2, 3, 6, 7, 8, 8, 10, 11, 4, 5, 14, 15][b % 16]], ["scratch", 10, (t) => { const p = t * 170 / 120 % 1, u = p < .5 ? 2 * p : 2 - 2 * p; return Math.round(u * u * (3 - 2 * u) * 9); }],
+  ["kick", 4, (t, b) => Math.max(0, 3 - b % 4)], ["fm1", 8, (t, b) => (b >> 1) % 8]];
+/* shared by blocks and ground: how high the block of a place stands. A page changes into the next from left to right */
+const HIGH = `precision highp sampler2DArray; uniform sampler2DArray pages; uniform vec3 mix2; uniform vec3 finger;
+float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float high(ivec2 c) { if (c.x < 0 || c.y < 0 || c.x > 127 || c.y > 63) return 0.;
+  float m = clamp(mix2.z * 1.7 - float(c.x) / 128. * .5 - rnd(vec2(c)) * .2, 0., 1.); m = m * m * (3. - 2. * m);
+  float a = texelFetch(pages, ivec3(c, int(mix2.x)), 0).r, b = texelFetch(pages, ivec3(c, int(mix2.y)), 0).r;
+  vec2 d = vec2(c) + .5 - finger.xy; return (mix(a, b, m) * 2.6 + max(a, b) * sin(3.1416 * m) * 5.) * (1. - .85 * finger.z * exp(-dot(d, d) / 60.)); }`;
+const BLOCK = `#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 cam; out vec3 col; ${HIGH}
+void main() { ivec2 c = ivec2(gl_InstanceID & 127, gl_InstanceID >> 7); float h = high(c);
+  vec3 w = vec3(float(c.x) - 64. + p.x, 32. - float(c.y) - p.y, p.z * h); gl_Position = h < .03 ? vec4(2., 2., 2., 1.) : cam * vec4(w, 1.);
+  col = n.z > .5 ? vec3(.075, .063, .02) : n.x < -.5 ? vec3(.62, .45, .0) : n.y > .5 ? vec3(.4, .28, 0.) : n.x > .5 ? vec3(.2, .13, 0.) : vec3(.27, .18, 0.);
+  if (n.z < .5) col *= .55 + .45 * p.z; }`;
+const COL = `#version 300 es
+precision highp float; in vec3 col; out vec4 o; void main() { o = vec4(col, 1.); }`;
+const GROUND = `#version 300 es
+layout(location=0) in vec2 p; uniform mat4 cam; out vec2 at; void main() { at = vec2(p.x + 64., 32. - p.y); gl_Position = cam * vec4(p, 0., 1.); }`;
+const SHADE = `#version 300 es
+precision highp float; in vec2 at; out vec4 o; ${HIGH}
+void main() { vec3 y = vec3(251., 210., 0.) / 255.; float s = 0.;
+  for (int i = 1; i < 15; i++) { float t = float(i) * .5; if (high(ivec2(floor(at + vec2(-.8, -.6) * t))) > t * .62) { s = 1.; break; } }
+  vec2 e = max(vec2(0.), abs(at - vec2(64., 32.)) - vec2(64., 32.)), f = abs(fract(at) - .5), w = fwidth(at);
+  float line = max(smoothstep(.5 - w.x * 1.2, .5, f.x), smoothstep(.5 - w.y * 1.2, .5, f.y)) * step(max(e.x, e.y), 0.) * clamp(1. - max(w.x, w.y) * 2.2, 0., 1.);
+  o = vec4(y * (1. - .2 * s - .07 * line), 1.); }`;
+
+async function film() {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), soft = (v) => v * v * (3 - 2 * v);
+  const copy = document.getElementById("copy"), steps = [...document.querySelectorAll("#steps li")], N = 128 * 64, LAST = steps.length;
+  /* the pages, a byte a pixel: nothing, then each strip's pictures */
+  const pages = [new Uint8Array(N)], first = [];
+  await Promise.all(PAGES.map(async (p) => { const i = new Image(); i.src = `media/film/${p[0]}.png`; await i.decode(); p.img = i; }));
+  for (const p of PAGES) {
+    const c = document.createElement("canvas"), W = 128 * p[1]; c.width = W; c.height = 64; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(p.img, 0, 0); const d = g.getImageData(0, 0, W, 64).data;
+    first.push(pages.length); for (let k = 0; k < p[1]; k++) pages.push(Uint8Array.from({ length: N }, (_, i) => d[((i >> 7) * W + (i & 127) + k * 128) * 4] > 128 ? 255 : 0));
+  }
+  const program = (vs, fs) => { const p = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || "WebGL"); return { p, u: Object.fromEntries(["cam", "mix2", "finger"].map((n) => [n, gl.getUniformLocation(p, n)])) }; };
+  const blocks = program(BLOCK, COL), ground = program(GROUND, SHADE);
+  const mesh = (data, sizes) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); let o = 0; const all = sizes.reduce((x, y) => x + y) * 4; sizes.forEach((n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, all, o); o += n * 4; }); return a; };
+  const cube = [], a = .04, b = .96, face = (n, q) => { for (const i of [0, 1, 2, 0, 2, 3]) cube.push(...q[i], ...n); };
+  face([0, 0, 1], [[a, a, 1], [b, a, 1], [b, b, 1], [a, b, 1]]); face([-1, 0, 0], [[a, a, 0], [a, a, 1], [a, b, 1], [a, b, 0]]); face([1, 0, 0], [[b, a, 0], [b, b, 0], [b, b, 1], [b, a, 1]]); face([0, 1, 0], [[a, a, 0], [b, a, 0], [b, a, 1], [a, a, 1]]); face([0, -1, 0], [[a, b, 0], [a, b, 1], [b, b, 1], [b, b, 0]]);
+  const cubes = mesh(cube, [3, 3]), floor = mesh([-80, -48, 80, -48, 80, 48, -80, -48, 80, 48, -80, 48], [2]);
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  const all = new Uint8Array(N * pages.length); pages.forEach((p, i) => all.set(p, i * N)); gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.R8, 128, 64, pages.length, 0, gl.RED, gl.UNSIGNED_BYTE, all);
+  for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, gl.NEAREST);
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(251 / 255, 210 / 255, 0, 1);
+
+  /* how the display is looked at, by stop: up from the table, round, where on the screen (halves of it), its width against the screen's */
+  const wide = () => innerWidth > 820 && innerWidth > innerHeight;
+  const LOOK = [[[48, -20, .38, .4, .56], [58, 16, .36, 0, .6], [50, -18, .36, 0, .62], [66, 10, .36, .02, .58], [58, 0, 0, .26, .8]],
+    [[48, -18, 0, .42, 1.02], [62, 12, 0, .36, .94], [54, -14, 0, .36, .96], [70, 8, 0, .36, .92], [62, 0, 0, .3, 1.0]],
+    [[52, -16, .48, .04, .46], [58, 14, .42, .02, .5], [54, -14, .42, .02, .5], [66, 8, .42, .02, .5], [66, 0, 0, .26, .52]]];   // (a phone held sideways)
+  const FOV = Math.tan(14 * Math.PI / 180); let W = 1, H = 1, seen = false, now = 0, born = 0, last = 0, cam = null, loud = 0; const finger = [64, 32, 0], aim = [64, 32, 0];
+  function size() { const r = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; gl.viewport(0, 0, cv.width, cv.height); }
+  /* eye on a ball round the middle of the display: right, up and back of it, then the screen */
+  function look([up, round, ox, oy, width]) {
+    const p = up * Math.PI / 180, r = round * Math.PI / 180, asp = W / H, d = 64 / (FOV * asp * width) + 6, back = [Math.sin(r) * Math.cos(p), -Math.cos(r) * Math.cos(p), Math.sin(p)], right = [Math.cos(r), Math.sin(r), 0], top = [-Math.sin(p) * Math.sin(r), Math.sin(p) * Math.cos(r), Math.cos(p)];
+    const fx = 1 / (FOV * asp), fy = 1 / FOV, n = 10, f = 2000, z = -(f + n) / (f - n), m = [];
+    for (let i = 0; i < 3; i++) { const w = -back[i]; m.push(right[i] * fx + w * ox, top[i] * fy + w * oy, back[i] * z, w); }
+    m.push(d * ox, d * oy, -d * z - 2 * f * n / (f - n), d);
+    cam = { m, d, back, right, top, fx, fy, ox, oy };
+  }
+  /* where a finger on the glass meets the display */
+  function under(e) {
+    const q = cv.getBoundingClientRect(), u = ((e.clientX - q.left) / W * 2 - 1 - cam.ox) / cam.fx, v = (1 - (e.clientY - q.top) / H * 2 - cam.oy) / cam.fy, ray = [0, 1, 2].map((i) => cam.right[i] * u + cam.top[i] * v - cam.back[i]), t = -cam.back[2] * cam.d / ray[2];
+    aim[0] = cam.back[0] * cam.d + ray[0] * t + 64; aim[1] = 32 - (cam.back[1] * cam.d + ray[1] * t); aim[2] = t > 0 ? 1 : 0;
+  }
+  const show = (e, o, y) => { e.style.opacity = o; e.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; e.style.visibility = o < .01 ? "hidden" : "visible"; };
+  function frame(ms) {
+    if (!seen) return; requestAnimationFrame(frame);
+    const t = ms / 1000, dt = Math.min(.05, t - last); last = t; born ||= t;
+    const goal = clamp((scrollY - tour.offsetTop) / Math.max(1, tour.offsetHeight - innerHeight)) * LAST; now += (goal - now) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - now) > 1.6) now = goal;
+    const at = Math.min(LAST - 1, Math.floor(now)), f = clamp((now - at - .3) / .6), come = clamp((t - born - .1) / 1.5), L = LOOK[wide() ? innerHeight < 560 ? 2 : 0 : 1], k = soft(f);
+    const play = window.waspPlaying ?? null, beat = Math.floor((play === null ? t : (ms - play) / 1000) * 170 / 60 * 4), page = (i) => first[i] + PAGES[i][2](t, beat);
+    loud = clamp(loud + (play === null ? -dt : dt) * 1.6);                 // the voice plays: the graffiti gives way to its waveform
+    look(L[at].map((q, j) => q + (L[at + 1][j] - q) * k + (j === 1 ? Math.sin(t * .4) * 1.6 : 0)));
+    const go = 1 - Math.exp(-dt * 10); if (finger[2] < .02) { finger[0] = aim[0]; finger[1] = aim[1]; } for (let i = 0; i < 3; i++) finger[i] += (aim[i] - finger[i]) * go;
+    const change = come < 1 && now < .3 ? [0, first[0], come] : at === 0 && f === 0 && loud > 0 ? [first[0], page(1), loud] : [page(at), page(at + 1), f];
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    for (const [g, a, n] of [[ground, floor, 0], [blocks, cubes, N]]) { gl.useProgram(g.p); gl.uniformMatrix4fv(g.u.cam, false, cam.m); gl.uniform3fv(g.u.mix2, change); gl.uniform3fv(g.u.finger, finger); gl.bindVertexArray(a); if (n) gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, n); else gl.drawArrays(gl.TRIANGLES, 0, 6); }
+    show(copy, 1 - clamp(now / .32), -now * 150);
+    steps.forEach((e, i) => { const d = now - (i + 1), o = d < 0 ? clamp(1 + (d + .08) / .24) : i === LAST - 1 ? 1 : clamp(1 - (d - .2) / .2); show(e, o, d < 0 ? (1 - o) * 60 : (o - 1) * 60); });
+  }
+  document.documentElement.classList.add("film"); size(); new ResizeObserver(size).observe(cv);
+  tour.addEventListener("pointermove", (e) => { if (cam) under(e); }, { passive: true });
+  for (const n of ["pointerleave", "pointerup", "pointercancel"]) tour.addEventListener(n, (e) => { if (n === "pointerleave" || e.pointerType !== "mouse") aim[2] = 0; });
+  cv.addEventListener("webglcontextlost", () => { seen = false; document.documentElement.classList.remove("film"); for (const e of [copy, ...steps]) e.removeAttribute("style"); });
+  new IntersectionObserver((e) => { const was = seen; seen = e[e.length - 1].isIntersecting; if (seen && !was) { last = performance.now() / 1000; requestAnimationFrame(frame); } }).observe(tour);
+}
+if (gl) film().catch((e) => { console.warn("Film:", e); document.documentElement.classList.remove("film"); });
 }
 </script>
 </body>

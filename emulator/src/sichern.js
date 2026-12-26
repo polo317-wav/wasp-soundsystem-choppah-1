@@ -200,7 +200,7 @@ const SICH = (() => {
 })();
 /* ---------------------------------------------------------------- a fault told (section #melden): a GitHub issue filled in, or its text to copy */
 const MELDEN = (() => {
-  const $ = (id) => document.getElementById(id), L = (de, en) => (window.WASP_LANG === "en" ? en : de), VER = "0.9.3.0";
+  const $ = (id) => document.getElementById(id), L = (de, en) => (window.WASP_LANG === "en" ? en : de), VER = "0.9.4.0";
   const ISSUES = "https://github.com/polo317-wav/wasp-chopper/issues/new";
   function browser() {
     const u = navigator.userAgent, m = /(Edg|OPR|Firefox|CriOS|FxiOS|Chrome)\/(\d+)/.exec(u) || /(Version)\/([\d.]+).*Safari/.exec(u);

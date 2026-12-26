@@ -21,7 +21,7 @@ main { max-width: none; }
 .in, .emu, .vox, .rack, .speak { padding-inline: max(20px, calc((100% - 1200px) / 2)); }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
-body > header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+body > header:not(.top) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 h2, .tour-step h3, .top-name { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; }
 
 /* the bar on top */

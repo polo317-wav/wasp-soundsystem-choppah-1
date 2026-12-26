@@ -1,24 +1,34 @@
 <!--NAV-->
-<nav class="top" aria-label="Auf dieser Seite">
-  <a class="top-name" href="#tour">WASP CHOPPER</a>
-  <details><summary>Menü</summary><div class="top-links">
-    <a href="#emulator">Emulator</a><a href="#tasten" data-end="#wasp-diff">Funktionen</a><a href="#vox">Voice Chop</a><a href="#rack">FX-Rack</a><a href="#wasp-news">Update News</a><a href="#melden">Fehler melden</a><a class="only-m" href="#wasp-flash">Aufs FM-1 spielen</a>
-  </div></details>
-  <a class="top-flash" href="#wasp-flash">Aufs FM-1 spielen</a>
+<header class="top"><a class="top-name" href="#tour">WASP CHOPPER</a><span class="where" id="barAt" aria-hidden="true"></span>
   <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" value="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button><button type="button" value="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-</nav>
+  <button type="button" class="open" id="mopen" aria-haspopup="dialog">MENU</button></header>
+<dialog id="mlist" aria-label="Menü der Seite"><div class="mtop"><b>MENU</b><button type="button" id="mexit">EXIT</button></div><nav aria-label="Auf dieser Seite"><ul>
+  <li><a href="#emulator"><b>Emulator</b><span>echte Firmware</span></a></li>
+  <li><a href="#tasten"><b>Tasten</b><span>mitspielen</span></a></li>
+  <li><a href="#vox"><b>Voice Chop</b><span>deine Stimme</span></a></li>
+  <li><a href="#wasp-diff"><b>Funktionen</b><span>das ist neu</span></a></li>
+  <li><a href="#wasp-news"><b>Update News</b><span>0.9.4.0</span></a></li>
+  <li><a href="#wasp-flash"><b>Aufspielen</b><span>per USB</span></a></li>
+  <li><a href="#video"><b>Video</b><span>in Aktion</span></a></li>
+  <li><a href="#rack"><b>FX-Rack</b><span>nur im Browser</span></a></li>
+  <li><a href="#melden"><b>Fehler melden</b><span>auf GitHub</span></a></li>
+  <li><a href="#wasptribe"><b>WASPTRIBE</b><span>Electribe 2</span></a></li>
+</ul></nav></dialog>
 <!--HERO-->
-<section class="tour" id="tour" aria-labelledby="hero-h">
-  <div class="stage" id="stage">
-    <img class="hero-art" src="media/graffiti_pixel.png" width="172" height="157" alt="Das WASP CHOPPER Graffiti von DJ Poloch 23, gelb und orange auf Schwarz">
-    <div class="fm"><canvas id="fm" data-screen="media/shot_logo.png" tabindex="0" role="img" aria-label="Das FM-1 als Pixelgrafik. Mit den Pfeiltasten drehen"></canvas></div>
-    <div class="hero-copy">
-      <h2 id="hero-h">Ruf was rein, das FM-⁠1 zerhackt es im Takt</h2>
-      <p><b class="beta">Beta Release 0.9.3.0</b> Eine Firmware von DJ Poloch 23, gebaut auf LOAF BREAKER von FLEXOR.</p>
-      <div class="cta"><button type="button" class="btn1" id="heroPlay" aria-pressed="false">Stimme hören</button><a class="btn2" href="#emulator">Im Browser ausprobieren</a></div>
-    </div>
+<section class="tour" id="tour">
+  <div class="stage">
+    <canvas id="swarm" aria-hidden="true"></canvas>
+    <div class="hero"><img id="head" src="media/film/graffiti_ink.png" width="128" height="64" alt="Das WASP Graffiti von DJ Poloch 23 in Pixeln">
+    <div class="copy" id="copy"><h1>WASP <span>CHOPPER</span></h1><p>Hardcore-Kicks, gechoppte Breaks und deine eigene Stimme für das M‑VAVE FM‑1. Im Browser spielbar.</p><div class="cta"><button type="button" class="btn1" id="heroPlay" aria-pressed="false">Stimme hören</button><a class="btn2" href="#emulator">Im Browser spielen</a></div></div></div>
+  <ol class="steps" id="steps">
+    <li><img src="media/film/voice_still.png" width="512" height="256" alt="Die Stimme als Wellenform in 16 Slices"><h2>Ruf was rein</h2><p>Die Seite schneidet deine Stimme in 16 Slices, das FM-1 streckt sie live auf dein Tempo.</p></li>
+    <li><img src="media/film/scratch_still.png" width="512" height="256" alt="Ein Plattenteller mit der Wespe auf dem Label"><h2>Im Takt scratchen</h2><p>Eine Taste halten und der Break liegt auf dem Plattenteller. Loslassen, und er ist wieder auf dem Beat.</p></li>
+    <li><img src="media/film/kick_still.png" width="512" height="256" alt="Die Wellenform einer Kick mit HOT DRIVE"><h2>Hart verzerren</h2><p>HOT DRIVE schiebt in den Mitten, LOUD DIST ist die harte Wand.</p></li>
+    <li class="you"><img src="media/film/fm1_still.png" width="512" height="256" alt="Das FM-1 in Pixeln"><h2>Jetzt du</h2><p>Direkt hier drunter wartet der Emulator.</p></li>
+  </ol>
   </div>
 </section>
+<aside class="alpha" aria-label="Hinweis zur Beta"><strong>Beta 0.9.4.0: Die Firmware wird noch getestet</strong><p>WASP CHOPPER ist von DJ Poloch 23 und baut auf LOAF BREAKER von FLEXOR auf. Die Funktionen stehen, kleine Fehler kann es noch geben. Ausprobieren im Browser ist gefahrlos.</p><div class="cta"><a class="btn2" href="#wasp-flash">Aufs FM-1 spielen</a><a class="btn2" href="#melden">Fehler melden</a></div></aside>
 <!--MELDEN-->
 <section class="band black" id="melden" aria-labelledby="me-h">
   <div class="in">
@@ -26,7 +36,7 @@
     <p class="wasp-lead">Die Beta wird mit jeder Meldung besser. Schreib kurz, was du gemacht hast und was passiert ist.</p>
     <div class="me-form">
       <label>Wo?<select id="meWhere"><option>Auf dem FM-1</option><option>Im Emulator</option><option>Voice Chop oder FX-Rack</option><option>Beim Aufspielen oder Sichern</option><option>Webseite</option></select></label>
-      <label>Version auf dem Startbild (falls FM-1)<input type="text" id="meVer" placeholder="0.9.3.0 BETA" maxlength="40"></label>
+      <label>Version auf dem Startbild (falls FM-1)<input type="text" id="meVer" placeholder="0.9.4.0 BETA" maxlength="40"></label>
       <label class="wide">Was ist passiert?<textarea id="meWhat" rows="5" maxlength="4000" placeholder="Zum Beispiel: Auf VOICE FX den Filter VOWEL gewählt, REV gehalten, dann setzt der Ton aus."></textarea></label>
       <p class="wide me-facts">Das kommt automatisch dazu: <output id="meFacts"></output></p>
       <div class="wide cta"><a class="btn1" id="meGo" href="https://github.com/polo317-wav/wasp-chopper/issues/new" target="_blank" rel="noopener">Auf GitHub melden</a><button type="button" class="btn2" id="meCopy">Text kopieren</button></div>
@@ -36,17 +46,11 @@
   </div>
 </section>
 <!--TRIBE-->
-<section class="band cream" id="wasptribe" aria-labelledby="tr-h">
-  <div class="in tribe">
-    <img src="{{TRIBE}}" width="1024" height="512" alt="Wespenkopf in Pixelgrafik, das Startbild von Wasptribe">
-    <div>
-      <h2 id="tr-h">Auch in Arbeit: Wasptribe</h2>
-      <p>Meine Firmware für die <b>Korg Electribe 2 Sampler</b>. Sie ist gerade in der <b>Alpha</b>: Sie startet im Emulator, lief aber noch auf keinem Gerät.</p>
-      <p>Aktuell ist Version <b id="tr-v">0.3.0.5</b>.</p>
-      <div class="cta"><a class="btn1" href="https://polo317-wav.github.io/wasp-Tribe-/">Wasptribe ansehen</a><a class="btn2" href="https://github.com/polo317-wav/wasp-Tribe-">Auf GitHub</a></div>
-    </div>
-  </div>
-</section>
+<section class="band black" id="wasptribe" aria-labelledby="tr-h"><div class="in">
+  <h2 id="tr-h">WASPTRIBE</h2>
+  <p>Meine andere Firmware, für die <b>Korg Electribe 2 Sampler</b>. Aktuell ist Version <b id="tr-v">0.3.1.8</b> (Alpha).</p>
+  <div class="cta"><a class="btn1" href="https://polo317-wav.github.io/wasp-Tribe-/">WASPTRIBE ansehen</a><a class="btn2" href="https://github.com/polo317-wav/wasp-Tribe-">Zu WASPTRIBE auf GitHub</a></div>
+</div></section>
 <!--TAPE-->
 <div class="tape" aria-label="Super duper hardcore chopper"><div class="tape-run"><span>SUPER DUPER HARDCORE CHOPPER <i></i></span></div></div>
 <!--BANG-->
@@ -73,12 +77,21 @@
   </div>
 </section>
 <!--NEWS-->
-<section class="band black" id="wasp-news" aria-labelledby="news-h">
+<section class="band dark" id="wasp-news" aria-labelledby="news-h">
   <div class="in">
-<h2 id="news-h">Update News</h2>
-  <p class="wasp-lead">WASP CHOPPER ist in der Beta. Der Knopf „WASP-Firmware laden (neueste)“ holt immer die aktuelle Version.</p>
+  <h2 id="news-h">Update News</h2>
   <div class="wasp-news">
     <article class="wasp-upd wasp-upd-new">
+      <header><b>0.9.4.0</b><span>Beta · 26. Dezember 2026</span></header>
+      <ul>
+        <li><b>SCRATCH:</b> VNL halten und K1 ganz nach rechts drehen, schon wird der laufende Slice im Takt gescratcht. K3 wählt die Bewegung (BABY, CHIRP, TRANS, CUT), K4 das Tempo. Bei HAND drehst du die Platte selbst mit ALGORITHM.</li>
+        <li><b>STRETCH:</b> HLF halten und K1 weiter nach links drehen: 1/8, 1/16 oder 1/32. Der Klang bleibt fast stehen, die Tonhöhe bleibt.</li>
+        <li><b>Beides auch auf der Stimme:</b> Auf VOICE machen VNL und HLF dasselbe mit deinen Vocals.</li>
+        <li><b>KEEP PITCH:</b> Der Break behält seine Tonhöhe in jedem Tempo. Einschalten auf SOUNDS › BREAK mit K1 PITCH, ab Werk bleibt es wie bisher.</li>
+      </ul>
+    </article>
+    <details class="older"><summary>Frühere Versionen</summary>
+    <article class="wasp-upd">
       <header><b>0.9.3.0</b><span>Beta · 25. Dezember 2026</span></header>
       <ul>
         <li><b>Slices am Gerät schneiden:</b> Im Stopp auf VOICE eine weiße Taste halten und K1 START oder K2 END drehen. Du hörst den Slice sofort, das FM-1 speichert den Schnitt von selbst.</li>
@@ -138,6 +151,7 @@
         <section class="rel-beta"><h3>Was heißt Beta?</h3><p>Die Funktionen stehen, kleine Fehler kann es noch geben. Findest du einen, <a href="#melden">melde ihn hier</a>.</p></section>
       </div>
     </details>
+    </details>
   </div>
 </div>
 </section>
@@ -156,30 +170,15 @@
 </div></section>
 <!--DIFF-->
 <section class="band black" id="wasp-diff" aria-labelledby="diff-h"><div class="in">
-  <h2 id="diff-h">Was in WASP CHOPPER steckt</h2>
-  <p class="wasp-lead">Gechoppte Breaks, Hardcore-Kicks, Drums, Sequencer, BRK SEQ, CHAOS, Songs und eine Effektkette. Und das hier:</p>
-  <div class="f-voice">
-    <img data-in="-2" src="media/shot_voice.png" width="240" height="240" alt="Bildschirm: die VOICE-Seite mit 16 Slices">
-    <div>
-      <h3>Eigene Vocals, im Takt gestreckt</h3>
-      <p>Die Webseite erkennt das Tempo deiner Stimme und schneidet sie an den Silben in 16 Slices. Das FM-1 streckt sie live auf das Tempo des Tracks, die Tonhöhe bleibt gleich.</p>
-      <p>Mit REC nimmst du deine Chops ins Pattern auf. Jedes Pattern kann seine eigene Stimme haben.</p>
-      <svg viewBox="0 0 240 150" role="img" aria-label="Schema: eine Stimme mit 150 BPM wird auf 170 BPM gestreckt; ihre Silben landen auf dem neuen Raster, die Tonhöhe bleibt">
-        <g stroke="#3a3a34"><path d="M10 20v50M40 20v50M70 20v50M100 20v50M130 20v50M160 20v50M190 20v50M220 20v50"/><path d="M10 85v50M36.5 85v50M63 85v50M89.5 85v50M116 85v50M142.5 85v50M169 85v50M195.5 85v50M222 85v50"/></g>
-        <text x="10" y="14" fill="#a9a8a1" font-size="10" font-family="'Hanken Grotesk', sans-serif">Stimme, 150 BPM</text>
-        <text x="10" y="148" fill="#a9a8a1" font-size="10" font-family="'Hanken Grotesk', sans-serif">Track, 170 BPM · gleiche Tonhöhe</text>
-        <g fill="none" stroke="#fbd200" stroke-width="2"><path d="M10 45c4-18 8 18 12 0s8-14 12 0M70 45c4-20 8 20 12 0s8-14 12 0s6-10 10 0M130 45c4-18 8 18 12 0s8-12 12 0M190 45c4-20 8 20 12 0s6-12 10 0"/>
-        <path d="M10 110c3.5-18 7 18 10.5 0s7-14 10.5 0M63 110c3.5-20 7 20 10.5 0s7-14 10.5 0s5-10 9 0M116 110c3.5-18 7 18 10.5 0s7-12 10.5 0M169 110c3.5-20 7 20 10.5 0s5-12 9 0"/></g>
-        <g stroke="#85847d" stroke-dasharray="3 3"><path d="M10 72L10 83M70 72L63 83M130 72L116 83M190 72L169 83"/></g>
-      </svg>
-    </div>
-  </div>
-  <div class="f-row">
-    <article><img data-shot="voicefx" src="media/shot_voicefx.png" width="240" height="240" alt="Bildschirm: der Tab VOICE FX">
-      <div><h3>VOICE FX</h3><p>Ein eigener Tab neben VOICE mit Slicer, Delay, acht Filtern und Crush für die Stimme. Die Wellenform färbt sich nach der Lautstärke.</p></div></article>
-    <article><img src="media/shot_hot.png" width="240" height="240" alt="Bildschirm: HOT DRIVE im Effekt-Slot">
-      <div><h3>HOT DRIVE und LOUD DIST</h3><p>HOT DRIVE: zwei warme, schiefe Stufen mit Schub in den Mitten, im Geist des Electribe 2. LOUD DIST: eine harte Wand mit viel Gain und hellem Biss.</p></div></article>
-  </div>
+  <h2 id="diff-h">Das ist neu</h2>
+  <p class="wasp-lead">WASP CHOPPER kann alles, was LOAF BREAKER am Gerät kann, bis auf Tutorial und Studio. Das hier kommt dazu.</p>
+  <ul class="only">
+  <li><img src="media/shot_voice.png" width="240" height="240" loading="lazy" alt="Bildschirm: die VOICE-Seite mit 16 Slices"><div><h3>Deine Stimme</h3><p>Bis zu acht eigene Vocals, jedes in 16 Slices auf den weißen Tasten. Das FM-1 streckt sie live auf dein Tempo, die Tonhöhe bleibt.</p><p class="do"><b>So geht's:</b> <span>Mit REC nimmst du deine Chops ins Pattern auf. Jedes Pattern kann seine eigene Stimme haben.</span></p><p class="state">Seit 0.9.0.9</p></div></li>
+  <li><img src="media/shot_scratch.png" width="240" height="240" loading="lazy" alt="Bildschirm: SCRATCH mit Plattenteller, MOVE und RATE"><div><h3>SCRATCH</h3><p>Scratcht den Slice, der gerade läuft, im Takt. Der Break läuft stumm weiter und ist nach dem Loslassen wieder auf dem Beat.</p><p class="do"><b>So geht's:</b> <span>VNL halten, K1 ganz nach rechts. K3 wählt die Bewegung, K4 das Tempo. Bei HAND drehst du die Platte mit ALGORITHM.</span></p><p class="state">Neu in 0.9.4.0</p></div></li>
+  <li><img src="media/shot_stretch.png" width="240" height="240" loading="lazy" alt="Bildschirm: STRETCH mit 1/8"><div><h3>STRETCH</h3><p>Hält den Klang fast an, ohne dass er tiefer wird. Gut für den Moment vor dem Drop.</p><p class="do"><b>So geht's:</b> <span>HLF halten und K1 nach links drehen, bis 1/8, 1/16 oder 1/32.</span></p><p class="state">Neu in 0.9.4.0</p></div></li>
+  <li><img src="media/shot_voicefx.png" width="240" height="240" loading="lazy" alt="Bildschirm: der Tab VOICE FX"><div><h3>VOICE FX</h3><p>Ein eigener Tab nur für die Stimme: Slicer, Delay, acht Filter und Crush.</p><p class="do"><b>So geht's:</b> <span>ALGORITHM wählt den Filter, K3 stellt ein, wie stark er wirkt.</span></p><p class="state">Seit 0.9.0.9</p></div></li>
+  <li><img src="media/shot_hot.png" width="240" height="240" loading="lazy" alt="Bildschirm: HOT DRIVE im Effekt-Slot"><div><h3>HOT DRIVE</h3><p>Zwei Verzerrer für die Effektkette. HOT DRIVE ist warm und schiebt in den Mitten, LOUD DIST ist eine harte Wand mit hellem Biss.</p><p class="do"><b>So geht's:</b> <span>FX drücken und PRESETS drehen, hinter CLIP kommen beide.</span></p><p class="state">Seit 0.9.0.9</p></div></li>
+  </ul>
   <div class="wasp-tablewrap">
   <table class="wasp-table">
     <caption>LOAF BREAKER und WASP CHOPPER im Vergleich</caption>
@@ -190,6 +189,9 @@
       <tr><th scope="row">Stimme im Pattern</th><td>–</td><td>Chops mit REC aufnehmen, 2 Takte, eigene Stimme pro Pattern</td></tr>
       <tr><th scope="row">Slices am Gerät schneiden</th><td>–</td><td>Taste halten, Anfang und Ende drehen</td></tr>
       <tr><th scope="row">Effekte auf der Stimme</th><td>–</td><td>die schwarzen Tasten auf der VOICE-Seite</td></tr>
+      <tr><th scope="row">Scratchen</th><td>–</td><td>Break und Stimme, fünf Bewegungen, auf Wunsch von Hand</td></tr>
+      <tr><th scope="row">STRETCH</th><td>HALF SPEED bis x0.25</td><td>bis 1/32, die Tonhöhe bleibt</td></tr>
+      <tr><th scope="row">Tonhöhe des Breaks</th><td>ändert sich mit dem Tempo</td><td>bleibt mit KEEP PITCH in jedem Tempo gleich</td></tr>
       <tr><th scope="row">VOICE FX</th><td>–</td><td>eigener Tab: Slicer, Delay, acht Filter, Crush</td></tr>
       <tr><th scope="row">Mitgelieferte Vocals</th><td>–</td><td>REGGAE (188 BPM), AUTOTUNE und DANCING (160 BPM)</td></tr>
       <tr><th scope="row">Verzerrer</th><td>DRIVE, CRUNCH, TAPE, CLIP</td><td>dazu HOT DRIVE und LOUD DIST</td></tr>
@@ -203,7 +205,7 @@
 </div></section>
 <!--TUTV-->
 <!--FLASH-->
-<section class="band cream" id="wasp-flash" aria-labelledby="flash-h">
+<section class="band yellow" id="wasp-flash" aria-labelledby="flash-h">
   <div class="in">
   <h2 id="flash-h">Aufs FM-1 spielen</h2>
   <ol class="wasp-howto">
@@ -300,6 +302,7 @@
   input[type=&quot;file&quot;] { color: var(--fg); font: inherit; }
   button.wasp2 { background: transparent !important; color: var(--fg) !important; border: 1px solid rgba(236,235,230,.25) !important; padding: 0 16px !important; min-height: 48px; margin: 8px 0 0; }
   button.wasp { background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 600 !important; font-size: 16px !important; padding: 0 20px !important; min-height: 48px; border: 0 !important; margin-right: 8px !important; }
+  button.wasp2 { border: 2px solid #77756a !important; }
   .pick label { color: var(--dim); font-weight: 500; }
   /* (23 Dec 2026) readable, the page&#x27;s own type, its parts told apart */
   @font-face { font-family: &quot;Hanken Grotesk&quot;; font-weight: 400; src: url(lib/hanken-grotesk-latin-400-normal.woff2) format(&quot;woff2&quot;); }
@@ -317,6 +320,7 @@
   footer { padding: 8px clamp(20px, 3vw, 32px) 24px !important; } footer .small { font-size: 14px !important; }
   #log { border-color: rgba(236,235,230,.16) !important; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 13px; }
   .lang { display: none !important; }
+  html body :is(#_, *) { border-radius: 0 !important; }
 &lt;/style&gt;
 
 &lt;/head&gt;
