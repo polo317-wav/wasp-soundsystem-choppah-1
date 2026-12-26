@@ -288,8 +288,8 @@ Danach kommen **deine eigenen Breaks**, falls welche im Speicher sind.
 
 | Regler | Macht |
 | --- | --- |
-| K1 PITCH | SPEED (die Tonhöhe ändert auch die Länge der Slices, wie im Sampler) oder KEEP LENGTH (die Länge bleibt) |
-| K2 GRAIN | Die Körnung von KEEP LENGTH, 10–80 ms: kurz ist körnig, lang ist glatt |
+| K1 PITCH | SPEED (die Tonhöhe ändert auch die Länge der Slices, wie im Sampler), KEEP LENGTH (die Länge bleibt, ab Werk) oder KEEP PITCH (dazu bleibt die Tonhöhe des Breaks in jedem Tempo gleich) |
+| K2 GRAIN | Die Körnung von KEEP LENGTH und KEEP PITCH, 10–80 ms: kurz ist körnig, lang ist glatt |
 | K3 SNAP | Wann der Slice einer weißen Taste beim Spielen beginnt: OFF (sofort) oder auf dem nächsten 1/8, 1/4, 1/2, 1, 2 oder 4 Slices |
 | K4 LEVEL | Die Lautstärke des Breaks (der BREAK-Fader des MIX) |
 
@@ -526,8 +526,9 @@ Es gibt fünf Familien, wie auf ARP › BLACK: **BREAK**, **LIVE**, **KICK**, **
 | R8 · R16 · R32 | Rollt den Break im Raster (auch ein kurzer Tipp spielt einen Roll). Was rollt, BREAK, KICK oder BOTH, steht unter MIX › ROUTING K4 | RATE: 3/8, 1/4, 3/16, 1/8, 3/32, 1/16, 1/32, 1/64, Triolen | START: NOW, NEXT GRID (nächstes 16tel, ab Werk), NEXT 1/8, NEXT BEAT | (DRUM FLT) | DECAY: DOWN (jede Wiederholung leiser) oder UP (anschwellend) |
 | REV | Rückwärts | Geschwindigkeit | | | LATCH |
 | FRZ | Freeze: der laufende Slice in Schleife | LENGTH: der Slice, 1/2, 1/4, 1/8 | PITCH ±12 | | LATCH |
-| HLF | Halbes Tempo: Der Break kriecht weiter und ist nach dem Loslassen wieder im Takt | Geschwindigkeit | MASTER TEMPO: Tonhöhe bleibt oder fällt | | LATCH |
-| VNL | VINYL BREAK: Die Platte läuft aus und dreht nach dem Loslassen wieder hoch; auf dem Bildschirm ein Plattenteller | THRU: Break, Kick oder beide | LATCH | STOP (Schläge) | SPIN UP |
+| HLF | Halbes Tempo: Der Break kriecht weiter und ist nach dem Loslassen wieder im Takt. Unter x0.25 wird daraus STRETCH: der Klang fast angehalten, die Tonhöhe bleibt immer | SPEED: x0.75 bis x0.25, dann 1/8, 1/16, 1/32 | MASTER TEMPO: Tonhöhe bleibt oder fällt | | LATCH |
+| VNL | VINYL BREAK: Die Platte läuft aus und dreht nach dem Loslassen wieder hoch; auf dem Bildschirm ein Plattenteller | MODE: KICK, BREAK oder BOTH (was anhält), ganz rechts SCRATCH | LATCH | STOP (Schläge) | SPIN UP |
+| VNL mit MODE SCRATCH | Der laufende Slice wird im Takt gescratcht, der Break läuft stumm weiter und ist nach dem Loslassen im Takt. Eine weiße Taste dazu wählt einen anderen Slice | MODE | LATCH | MOVE: BABY (vor und zurück), CHIRP, TRANS (zerhackt), CUT (nur vor), HAND (du drehst die Platte mit ALGORITHM) | RATE: 1/2, 1/4, 1/8, 1/8T, 1/16 |
 | GAT | Gate: der Break im Takt zerhackt | RATE | LENGTH | | LATCH |
 | RND | Zufällige Slices | Menge | Zufällige Tonhöhe | | LATCH |
 | FLT | Filterwurf: Der DJ-Filter fährt zum Ziel, solange du hältst | TARGET: links Tiefpass, rechts Hochpass | RESO | SPEED | THRU: BREAK, DRUMS, BOTH |

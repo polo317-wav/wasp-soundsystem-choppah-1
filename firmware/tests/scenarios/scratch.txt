@@ -1,0 +1,72 @@
+# WASP (26 Dec 2026, DJ Poloch 23): VINYL BREAK's MODE SCRATCH (K1 right past BOTH): K3 its MOVE, K4 its RATE, HAND turned
+# with ALGORITHM
+#   app/build/host/wasp-chopper_host tests/scenarios/scratch.txt app/build/scenarios
+wait 4200
+layout_0953   # (VINYL BREAK on key 4)
+tap PLAY
+wait 500
+key b3 down
+wait 100
+turn K1 1 10   # (from BOTH)
+wait 50
+expect vthru 3
+turn K4 -1 10   # (RATE 1/8 to 1/4)
+wav scr_baby.wav
+wait 700
+shot scr_baby.png
+wait 1300
+wavstop
+turn K3 1 10
+wav scr_chirp.wav
+wait 2000
+wavstop
+turn K3 1 10
+wait 300
+shot scr_trans.png
+wav scr_trans.wav
+wait 2000
+wavstop
+turn K3 1 10
+wav scr_cut.wav
+key w4 down   # (another slice under the hand)
+wait 2000
+key w4 up
+wavstop
+turn K3 1 10
+wait 300
+wav scr_hand.wav
+peakreset
+turn ALGO 4 60
+turn ALGO -4 60
+turn ALGO 6 40
+turn ALGO -6 40
+expect peak_db_min -40
+wavstop
+expect bpick -1   # (ALGORITHM was the record, not the break)
+shot scr_hand.png
+key b3 up
+wait 300
+turn ALGO 1 10
+wait 150
+expect bpick 1   # (let go: the breaks again)
+turn ALGO -1 10
+wait 1500
+key b3 down
+turn K3 -4 10
+turn K1 -1 10
+wait 50
+expect vthru 0
+turn K1 1 10
+expect vthru 3
+key b3 up
+wait 200
+tap PLAY
+wait 400
+key b3 down   # (stopped: a white key's slice under the hand)
+key w8 down
+peakreset
+wait 800
+expect peak_db_min -40
+key w8 up
+key b3 up
+wait 500

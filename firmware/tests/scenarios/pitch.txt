@@ -2,9 +2,7 @@
 #   app/build/host/wasp-chopper_host tests/scenarios/pitch.txt app/build/scenarios
 wait 4200
 press SEL
-tap EDIT
-wait 100
-tap EDIT
+tap EDIT   # (KICK, DRUMS, BREAK: two on since the start is on KICK)
 wait 100
 tap EDIT
 release SEL
@@ -32,6 +30,19 @@ peakreset
 wait 2800
 expect peak_db_min -30
 wavstop
+turn K1 1 10   # (WASP: right past KEEP LENGTH: KEEP PITCH, the same pitch at any tempo)
+wait 100
+expect_msg PITCH / KEEP PITCH
+wait 2500
+shot g_pitch_tempo.png
+wav pitch_tempo_plus5.wav
+peakreset
+wait 2800
+expect peak_db_min -30
+wavstop
+turn K1 -1 10
+wait 100
+expect_msg PITCH / KEEP LENGTH
 press OCT-
 press OCT+
 wait 100

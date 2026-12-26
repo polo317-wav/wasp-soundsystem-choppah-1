@@ -2,9 +2,7 @@
 #   app/build/host/wasp-chopper_host tests/scenarios/snap.txt app/build/scenarios
 wait 4200
 press SEL
-tap EDIT
-wait 100
-tap EDIT
+tap EDIT   # (KICK, DRUMS, BREAK: two on since the start is on KICK)
 wait 100
 tap EDIT
 release SEL

@@ -1591,6 +1591,111 @@ static void test_half_master(void)
     brk_half_master(1);
 }
 
+/* WASP (26 Dec 2026): KEEP PITCH: a 1 kHz tone at one and a half times its tempo runs so much faster, still 1 kHz (KEEP
+ * LENGTH: 1.5 kHz); STRETCH, HALF SPEED at 1/32: still 1 kHz, its master tempo off or not */
+static void test_keep_pitch(void)
+{
+    static brk_break_t tone;
+    static const float ADV[4] = {1.5f, 1.5f, 1.5f / 32.0f, 1.5f / 32.0f};
+    static const uint32_t HZ[4] = {1500u, 1000u, 1000u, 1000u};
+    uint32_t i, n = 22050u, mode;
+    for (i = 0; i < n; i++)
+        pcm[i] = (int16_t)(12000.0f * sinf(6.2831853f * (float)i * (1000.0f / 22050.0f)));
+    for (mode = 0; mode < 4u; mode++) {  /* KEEP LENGTH, KEEP PITCH; KEEP PITCH stretched, SPEED stretched */
+        brk_status_t st;
+        brk_padset_t ps;
+        float p0, adv;
+        uint32_t k, zc = 0u, hz = HZ[mode];
+        brk_init();
+        brk_padset_defaults(&ps);
+        ps.half_speed = 1.0f / 32.0f;
+        brk_padset(&ps);
+        brk_half_master(0);
+        tone.pcm = pcm;
+        tone.len = n;
+        tone.rate = 22050u;
+        tone.bpm_x100 = 12000u;
+        tone.bars = 1u;
+        tone.nslices = 1u;
+        tone.slice[0] = 0u;
+        tone.slice[1] = n;
+        brk_set_break(&tone);
+        brk_tempo(180.0f);
+        brk_pitch_mode(mode == 0u ? 1 : mode == 3u ? 0 : 2, 30.0f);
+        brk_key(0, 1);
+        brk_pad(PAD_HALF, mode > 1u);
+        render(buf, 8192u, 0, 0, 0);
+        brk_status(&st);
+        p0 = st.pos;
+        render(buf, 8192u, 0, 0, 0);
+        brk_status(&st);
+        adv = (st.pos - p0) / (8192.0f * 0.5f);
+        for (k = 1; k < 8192u; k++)
+            zc += (buf[k - 1] < 0.0f) != (buf[k] < 0.0f);
+        if (mode == 3u)                  /* (SPEED: the tempo's half as much again stays in the pitch) */
+            hz = 1500u;
+        CHECK(fabsf(adv / ADV[mode] - 1.0f) < 0.06f && fabsf((float)zc / (float)(hz * 16384u / 44100u) - 1.0f) < 0.08f,
+              "keep pitch, mode %u: speed %.3f (%.3f), %u crossings (%u)", mode, adv, ADV[mode], zc, hz * 16384u / 44100u);
+        brk_pad(PAD_HALF, 0);
+        brk_key(0, 0);
+    }
+    brk_half_master(1);
+    brk_pitch_mode(0, 30.0f);
+}
+
+/* WASP (26 Dec 2026): SCRATCH: the loop runs on under it (let go, it plays as if never held), the place goes to the
+ * break's own speed's half a cycle and back, each kind sounds and none jumps; stopped, a white key's slice */
+static void test_scratch(void)
+{
+    static float ref[60000], out[60000];
+    uint32_t m, i, a = 12000u, z = 42000u, sl;
+    for (m = 0; m < BRK_SCRS; m++) {
+        float hi = 0.0f, lo = 1.0f, pk = 0.0f, dmax = 0.0f, dref = 0.0f, diff = 0.0f;
+        int run;
+        for (run = 0; run < 2; run++) {
+            float *o = run ? out : ref;
+            fresh(1);
+            brk_vinyl(0);
+            brk_scratch(8u | m | 2u << 4);   /* (1/4: a cycle a beat) */
+            brk_play(1);
+            render(o, a, 0, 0, 0);
+            brk_pad(PAD_TAPESTOP, run);
+            for (i = a; i < z; i += 100u) {
+                if (m == SCR_HAND && i % 1500u == 0u)
+                    brk_scratch_jog(i / 1500u % 4u < 2u ? 2 : -2);
+                render(o + i, 100u, 0, 0, 0);
+                if (run && i > a + 4000u) {
+                    hi = brk_scr_pos > hi ? brk_scr_pos : hi;
+                    lo = brk_scr_pos < lo ? brk_scr_pos : lo;
+                }
+            }
+            brk_pad(PAD_TAPESTOP, 0);
+            render(o + z, 60000u - z, 0, 0, 0);
+        }
+        for (i = a + 200u; i < z; i++) {
+            pk = fabsf(out[i]) > pk ? fabsf(out[i]) : pk;
+            dmax = fabsf(out[i] - out[i - 1]) > dmax ? fabsf(out[i] - out[i - 1]) : dmax;
+            dref = fabsf(ref[i] - ref[i - 1]) > dref ? fabsf(ref[i] - ref[i - 1]) : dref;
+        }
+        for (i = z + 200u; i < 60000u; i++)
+            diff = fabsf(out[i] - ref[i]) > diff ? fabsf(out[i] - ref[i]) : diff;
+        CHECK(diff < 1e-5f, "scratch %u let go: the loop as if never held (%.6f off)", m, diff);
+        CHECK(pk > 0.05f && dmax < dref * 1.6f, "scratch %u: sounds (%.2f), no jump (%.3f, the break's %.3f)", m, pk, dmax, dref);
+        CHECK(hi > (m == SCR_HAND ? 0.15f : 0.97f) && lo < 0.1f, "scratch %u: to and fro (%.2f .. %.2f)", m, lo, hi);
+    }
+    fresh(1);
+    brk_scratch(8u);
+    brk_pad(PAD_TAPESTOP, 1);
+    sl = (uint32_t)(44100.0f * 15.0f / BPM);
+    render(buf, sl, 0, 0, 0);
+    brk_key(4, 1);
+    CHECK(render(buf, 4u * sl, 0, 0, 0) > 0.05f, "scratch, stopped: a key's slice sounds");
+    brk_key(4, 0);
+    brk_pad(PAD_TAPESTOP, 0);
+    brk_scratch(0u);
+    brk_vinyl(1);
+}
+
 /* the gate: at 25 % each slice of the loop sounds for a quarter of its length, then it is quiet until the next */
 static void test_gate(void)
 {
@@ -4294,6 +4399,8 @@ int main(int argc, char **argv)
     test_clock();
     test_keep_length();
     test_half_master();
+    test_keep_pitch();
+    test_scratch();
     test_half_time();
     test_double_time();
     test_vinyl();

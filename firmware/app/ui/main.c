@@ -1746,6 +1746,14 @@ static void enc_one(int k, int32_t d, uint32_t btn)   /* an encoder turned d (in
         ui.fx_turned = 1u;           /* (FX + a knob: not the next part) */
     if (!(btn & 1u << B_SEL))
         ui.help = 0u;                /* (a knob closes the card) */
+    if (k == EN_ALGO && !(btn & 1u << B_SEL) && (brk_scratch_mode() & 15u) == (8u | SCR_HAND)) {
+        brk_status_t hs;                 /* (WASP: SCRATCH's HAND held or latched: ALGORITHM is the record) */
+        brk_status(&hs);
+        if (bkf_lit(PAD_TAPESTOP, &hs)) {
+            brk_scratch_jog(d);
+            return;
+        }
+    }
     if (k == EN_SELECT && btn & 1u << B_SEL) {   /* UPSTREAM: SEL + SELECT, on any page: the tempo (4 Dec 2026,
                                       * ; the drums' filter until then, HOME's
                                       * K3 and a knob function still) */
@@ -5285,7 +5293,7 @@ void app_frame(void)
     }
     if (ui.shown != -1) {                /* the animation runs at about 30 frames a second (the help card stays) */
         if (ui.shown == PAD_TAPESTOP)
-            ui.reel += 0.06f * st.tape;
+            ui.reel = scr_on() ? brk_scr_pos * 0.35f : ui.reel + 0.06f * st.tape;
         if (ui.shown >= 0 && now - ui.fx_drawn >= 33u)
             ui.redraw |= RG_FX;
         ui.redraw &= ~(uint8_t)RG_BLOCKS;
@@ -7980,7 +7988,7 @@ int app_expect(const char *what, int *got)
     v[340] = (int)dspare();              /* (D SPARE: 0 OFF, 1 SNARE, 2 HAT, 3 SN+HAT, 4 RAISED) */
     v[329] = set2.bc[2];                 /* (5 Dec 2026: SHRED's EVERY, 7 OFF) */
     v[325] = set2.pbp[pat_cur() % 64u];   /* (3 Dec 2026: the pattern's BRK SEQ pattern, 1 + its code, 0 none) */
-    v[161] = set.vinyl & 3u;             /* (0.9.54: VINYL BREAK's THRU, 0 BOTH 1 BREAK 2 KICK) */
+    v[161] = set.vinyl & 3u;             /* (0.9.54: VINYL BREAK's MODE, 0 BOTH 1 BREAK 2 KICK 3 SCRATCH) */
     v[140] = kx2_at(set.kslot)->tok;     /* (0.9.45: the kick's TOK level) */
     v[141] = kx2_at(set.kslot)->gate;    /* (its TAIL GATE's division) */
     for (i = 0; i < sizeof W / sizeof W[0]; i++)

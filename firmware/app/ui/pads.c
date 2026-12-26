@@ -4,7 +4,10 @@
 
 /* -------------------------------------------------- the pads' own settings --- */
 static void ovl_push(void);              /* (ovl.c) */
-static const char *const THRU_NAME[4] = {"BOTH", "BREAK", "KICK", "BOTH"};   /* VINYL's THRU */
+static const char *const THRU_NAME[4] = {"BOTH", "BREAK", "KICK", "SCRATCH"};   /* VINYL's MODE: what stops, or SCRATCH */
+static const char *const SCR_NAME[BRK_SCRS] = {"BABY", "CHIRP", "TRANS", "CUT", "HAND"},   /* (WASP: SCRATCH's MOVE, RATE) */
+                  *const SCR_RATE[BRK_SCR_RATES] = {"1/8", "1/16", "1/4", "1/2", "1/8T"};
+static int scr_on(void) { return (set.vinyl & 3u) == 3u; }
 static const char *const ARP_THRU[4] = {"THRU", "BREAK", "KICK", "THRU"};   /* (0.9.29, UPSTREAM: what the ARP's effects take,
                                           * ovl_pad 6-7: 0 the whole mix, 1 the break, 2 the kick; also LFO's LEVELS K4, SENDS K3) */
 static void arp_thru_turn(uint32_t e, int32_t d)   /* BREAK, KICK, THRU in that order (UPSTREAM); 0.9.50, UPSTREAM: each
@@ -253,7 +256,7 @@ static const uint8_t PAD_KNOB[BKF_N][4] = {   /* (UPSTREAM: by function, app.c B
     {PK_RATE, PK_START, PK_DRUM_FLT, PK_DECAY}, {PK_RATE, PK_START, PK_DRUM_FLT, PK_DECAY},
     {PK_RATE, PK_START, PK_DRUM_FLT, PK_DECAY},
     {PK_SPEED, PK__, PK__, PK_LATCH}, {PK_LENGTH, PK_PITCH, PK__, PK_LATCH}, {PK_SPEED, PK_M_TEMPO, PK__, PK_LATCH},
-    {PK_THRU, PK_LATCH, PK_STOP, PK_SPIN_UP}, {PK_RATE, PK_LENGTH, PK__, PK_LATCH},
+    {PK_MODE, PK_LATCH, PK_STOP, PK_SPIN_UP}, {PK_RATE, PK_LENGTH, PK__, PK_LATCH},
     {PK_AMOUNT, PK_PITCH, PK__, PK_LATCH},
     {PK_TARGET, PK_RESO, PK_SPEED, PK_THRU},   /* (0.9.26, UPSTREAM: K4 LATCH on the keys with a knob free; FILTER's K4
                                               * THRU: BREAK, DRUMS, BOTH) */
@@ -361,6 +364,8 @@ static const char *pad_knob_name(int pad, int k)
         if (k == 3 && arpk_fx(arpk_focus()) == OV_RISE)
             return "RETURN";             /* (0.9.95: RISE's sweep back, no LATCH) */
     }
+    if (pad == PAD_TAPESTOP && scr_on() && k > 1)
+        return PK_NAME[k == 2 ? PK_MOVE : PK_RATE];   /* (WASP: SCRATCH) */
     if (pad == BKF_KBR && k == 1 && kb_mode() == KB_BAR)
         return "ECHO";                   /* (0.9.60: BAR END's K2, its echo) */
     return PK_NAME[PAD_KNOB[pad][k & 3]];
@@ -527,6 +532,15 @@ static int bk_more(int pad, int k);      /* (3 Dec 2026: the black keys whose he
                                           * main.c, after every page) */
 static void bk_more_value(int pad, int k, char *t);
 static void bk_more_turn(int pad, int k, int32_t d);
+static void half_text(char *t)           /* (HALF SPEED's SPEED; WASP: under x0.25 STRETCH, in fractions) */
+{
+    float h = set.pads.half_speed;
+    t[0] = 0;
+    if (h < BRK_STRETCH)
+        text_cat(t, h > 0.1f ? "1/8" : h > 0.05f ? "1/16" : "1/32");
+    else
+        times_text(h, t);
+}
 static void pad_knob_value(int pad, int k, char *t)
 {
     const brk_padset_t *p = &set.pads;
@@ -565,8 +579,8 @@ static void pad_knob_value(int pad, int k, char *t)
     }
     case PAD_REVERSE: if (k == 3) goto lat; times_text(p->rev_speed, t); break;
     case PAD_HALF:                       /* (UPSTREAM: K2 its master tempo) */
-        if (k == 0) times_text(p->half_speed, t);
-        else if (k == 1) text_cat(t, set.half_mt_off & 1u ? "OFF" : "ON");
+        if (k == 0) half_text(t);
+        else if (k == 1) text_cat(t, set.half_mt_off & 1u && p->half_speed >= BRK_STRETCH ? "OFF" : "ON");
         else if (k == 3) text_cat(t, set.half_mt_off & 2u ? "ON" : "OFF");   /* (UPSTREAM: K4 LATCH; K3 until
                                           * 3 Dec 2026, UPSTREAM: K3 left to the page, HOME's DRUM FLT) */
         break;
@@ -575,6 +589,10 @@ static void pad_knob_value(int pad, int k, char *t)
                                           * SPIN UP) */
         if (k == 0) { text_cat(t, THRU_NAME[set.vinyl & 3u]); break; }
         if (k == 1) goto lat;
+        if (scr_on()) {                  /* (WASP) */
+            text_cat(t, k == 2 ? SCR_NAME[(set.vinyl >> 2 & 7u) % BRK_SCRS] : SCR_RATE[(set.vinyl >> 5) % BRK_SCR_RATES]);
+            break;
+        }
         signed_tenths(k == 3 ? p->spin_steps : p->stop_beats, k == 3 ? " ST" : " BT", t);
         if (t[0] == '+') t[0] = ' ';
         break;
@@ -666,11 +684,25 @@ lat:                                     /* (K4 LATCH: ON, OFF) */
     text_cat(t, bk_lat() >> lat_bit((uint32_t)pad) & 1u ? "ON" : "OFF");
 }
 
-/* THRU's knob (the ARP key's, the VINYL BREAK's): left to right KICK, BREAK, BOTH; code 0 BOTH, 1 BREAK, 2 KICK */
-static uint32_t thru_turn(uint32_t code, int32_t d)
+/* VINYL BREAK's knobs in set.vinyl: K1 MODE, left to right KICK, BREAK, BOTH, SCRATCH (code 0 BOTH, 1 BREAK, 2 KICK, 3);
+ * WASP: SCRATCH's K3 MOVE, its K4 RATE, slow to fast (1/2 1/4 1/8 1/8T 1/16) */
+static void vinyl_turn(int k, int32_t d)
 {
-    static const uint8_t AT[3] = {2u, 1u, 0u}, POS[4] = {2u, 1u, 0u, 0u};   /* place <-> code */
-    return AT[clamp((int32_t)POS[code & 3u] + (d > 0 ? 1 : -1), 0, 2)];
+    static const uint8_t AT[4] = {2u, 1u, 0u, 3u}, RT[BRK_SCR_RATES] = {3u, 2u, 0u, 4u, 1u};
+    uint32_t v = set.vinyl, i = 0u;
+    d = d > 0 ? 1 : -1;
+    if (k == 0) {
+        while (AT[i] != (v & 3u))
+            i++;
+        v = (v & ~3u) | AT[clamp((int32_t)i + d, 0, 3)];
+    } else if (k == 2)
+        v = (v & ~0x1Cu) | (uint32_t)clamp((int32_t)(v >> 2 & 7u) + d, 0, BRK_SCRS - 1) << 2;
+    else {
+        while (i < BRK_SCR_RATES - 1u && RT[i] != v >> 5)
+            i++;
+        v = (v & 0x1Fu) | (uint32_t)RT[clamp((int32_t)i + d, 0, BRK_SCR_RATES - 1)] << 5;
+    }
+    set.vinyl = (uint8_t)v;
 }
 
 static void pad_knob_turn(int pad, int k, int32_t d)
@@ -721,7 +753,12 @@ static void pad_knob_turn(int pad, int k, int32_t d)
         p->rev_speed = knob_f(p->rev_speed, d, 0.05f, 0.5f, 2.0f);
         break;
     case PAD_HALF:                       /* UPSTREAM: K2 MASTER TEMPO, right on (the pitch kept), left off */
-        if (k == 0) p->half_speed = knob_f(p->half_speed, d, 0.05f, 0.25f, 0.75f);
+        if (k == 0) {                    /* (WASP: under 0.25 STRETCH: 1/8, 1/16, 1/32) */
+            if (p->half_speed < (d < 0 ? 0.26f : BRK_STRETCH))
+                p->half_speed = brk_clampf(p->half_speed * (d < 0 ? 0.5f : 2.0f), 1.0f / 32.0f, 0.25f);
+            else
+                p->half_speed = knob_f(p->half_speed, d, 0.05f, 0.25f, 0.75f);
+        }
         else if (k == 1) set.half_mt_off = (uint8_t)((set.half_mt_off & ~1u) | (d < 0 ? 1u : 0u));
         else if (k == 3) {               /* UPSTREAM: K4 LATCH, right on (held now: it stays on), left off */
             set.half_mt_off = (uint8_t)(d > 0 ? set.half_mt_off | 2u : set.half_mt_off & ~2u);
@@ -732,12 +769,13 @@ static void pad_knob_turn(int pad, int k, int32_t d)
                                           * K3 STOP, K4 SPIN UP) */
         if (k == 1)
             goto lat;
-        if (k == 2)                      /* (UPSTREAM: to 16 beats, a beat a detent past 4) */
+        if (k == 0 || scr_on())
+            vinyl_turn(k, d);
+        else if (k == 2)                 /* (UPSTREAM: to 16 beats, a beat a detent past 4) */
             p->stop_beats = knob_f(p->stop_beats, d, p->stop_beats > 4.0f || (p->stop_beats > 3.9f && d > 0) ? 1.0f
                                                                                                              : 0.25f,
                                    0.25f, 16.0f);
-        else if (k == 3) p->spin_steps = knob_f(p->spin_steps, d, 0.25f, 0.25f, 8.0f);
-        else set.vinyl = (uint8_t)thru_turn(set.vinyl, d);
+        else p->spin_steps = knob_f(p->spin_steps, d, 0.25f, 0.25f, 8.0f);
         break;
     case PAD_GATE:
         if (k == 3) goto lat;
@@ -972,7 +1010,7 @@ static void draw_fx_band(int pad, const brk_status_t *st, uint32_t now, int32_t 
     t[0] = 0;
     if (pad <= PAD_ROLL32 && (roll_sel || set.pads.rsv[0] % 3u))   /* (UPSTREAM: THRU KICK or BOTH, or SEL) */
         text_cat(t, roll_sel || set.pads.rsv[0] % 3u == 1u ? "KICK " : "ALL ");
-    text_cat(t, PAD_TITLE[pad]);
+    text_cat(t, pad == PAD_HALF && p->half_speed < BRK_STRETCH ? "STRETCH" : PAD_TITLE[pad]);
     if (pad <= PAD_ROLL32) {
         text_cat(t, " ");
         text_cat(t, BRK_ROLL_DIV_NAME[p->roll_div[pad] % BRK_ROLL_DIVS]);
@@ -1039,7 +1077,7 @@ static void draw_fx_band(int pad, const brk_status_t *st, uint32_t now, int32_t 
             int32_t h = wave_px[(uint32_t)((i + off) / 2) % 240u] * 3 / 2;
             cv_rect(i, FX_MID - h, 1, 2 * h + 1, (i / 2) % 2 ? C_HI : C_AMB);
         }
-        times_text(p->half_speed, t);
+        half_text(t);
         cv_text(234 - text_w(&FONT_B, t), 0, &FONT_B, t, C_WHITE);
         break;
     }
@@ -1217,6 +1255,12 @@ static __attribute__((noinline)) void vn_band(const brk_status_t *st, int32_t to
             VN_CY + (int32_t)(68.0f * brk_sin_turns(ui.reel * 3.0f)) - 1, 3, 3, C_WHITE);   /* a glint in the grooves */
     cv_rect(178, 0, 62, VN_CY * 2, C_BLACK);   /* the column: the speed, its semitones, the record, THRU */
     cv_rect(178, 0, 1, VN_CY * 2, C_LINE);
+    if (scr_on()) {                      /* (WASP: SCRATCH: its MOVE, its RATE) */
+        pad_knob_value(PAD_TAPESTOP, 2, t);
+        cv_text(236 - text_w(&FONT_B, t), 6, &FONT_B, t, C_WHITE);
+        pad_knob_value(PAD_TAPESTOP, 3, t);
+        cv_text(236 - text_w(&FONT_B, t), 28, &FONT_B, t, C_HI);
+    } else {
     int_text((int32_t)(tape * 100.0f + 0.5f), t);
     text_cat(t, "%");
     cv_text2(236 - text2_w(&FONT_B, t), 6, &FONT_B, t, tape < 0.02f ? C_HI : C_WHITE);
@@ -1226,7 +1270,11 @@ static __attribute__((noinline)) void vn_band(const brk_status_t *st, int32_t to
     else
         text_cat(t, "STOP");
     cv_text(236 - text_w(&FONT_B, t), 40, &FONT_B, t, C_HI);
-    cv_text(236 - text_w(&FONT_XS, "33 1/3 RPM"), 112, &FONT_XS, "33 1/3 RPM", C_GRAY);
+    }
+    t[0] = 0;
+    text_cat(t, (brk_scratch_mode() & 15u) == (8u | SCR_HAND) ? "TURN ALGO" : "33 1/3 RPM");   /* (WASP: HAND: ALGORITHM is
+                                          * the record) */
+    cv_text(236 - text_w(&FONT_XS, t), 112, &FONT_XS, t, C_GRAY);
     cv_text(236 - text_w(&FONT_XS, THRU_NAME[set.vinyl & 3u]), 126, &FONT_XS, THRU_NAME[set.vinyl & 3u], C_GRAY);
     cv_oy = 0;
     cv_blit(0, 44u + (uint32_t)top);

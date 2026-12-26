@@ -602,7 +602,7 @@ static void rand_break_settings(void)
     uint32_t i;
     brk_tempo(rf(40, 300));
     brk_pitch(chance(50) ? 0.0f : rf(-24, 24));
-    brk_pitch_mode(chance(30), rf(5, 80));
+    brk_pitch_mode(chance(30) ? ri(1, 2) : 0, rf(5, 80));
     brk_half_master(chance(50));
     brk_half_time(chance(60) ? 0 : ri(1, 3));
     brk_swing(rf(0.5f, 0.75f));
@@ -637,7 +637,7 @@ static void rand_break_settings(void)
             p.roll_pitch = rf(-12, 12);
             p.rev_speed = rf(0.5f, 2.0f);
             p.frz_pitch = rf(-12, 12);
-            p.half_speed = rf(0.25f, 0.75f);
+            p.half_speed = rf(0.0f, 0.75f);
             p.stop_beats = rf(0.25f, 16.0f);
             p.spin_steps = rf(0.25f, 8.0f);
             p.gate_len = rf(0.1f, 0.9f);
@@ -680,6 +680,8 @@ static void rand_break_settings(void)
     brk_role_onkick((uint32_t)ri(0, 2), rnd(), rnd());
     brk_split_disp(chance(30), rnd(), rf(0, 2));
     brk_vinyl(chance(5));
+    brk_scratch(chance(3) ? 8u | (uint32_t)ri(0, 7) | (uint32_t)ri(0, 7) << 4 : 0u);
+    brk_scratch_jog(ri(-10, 10));
 }
 static void fuzz_brk(void)
 {

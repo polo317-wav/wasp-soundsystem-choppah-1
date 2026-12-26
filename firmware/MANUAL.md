@@ -293,8 +293,8 @@ power-on.
 
 | Knob | Does |
 | --- | --- |
-| K1 PITCH | SPEED (pitching changes the slices' length, as a sampler) or KEEP LENGTH (they keep their length) |
-| K2 GRAIN | KEEP LENGTH's grain, 10–80 ms: short is grainy, long is smooth |
+| K1 PITCH | SPEED (pitching changes the slices' length, as a sampler), KEEP LENGTH (they keep their length; the start) or KEEP PITCH (and the break keeps its own pitch at any tempo) |
+| K2 GRAIN | KEEP LENGTH's and KEEP PITCH's grain, 10–80 ms: short is grainy, long is smooth |
 | K3 SNAP | When a white key's slice starts while playing: OFF (at once), or on the next 1/8, 1/4, 1/2, 1, 2 or 4 slices |
 | K4 LEVEL | The break's level (the MIX's BREAK fader) |
 
@@ -542,8 +542,9 @@ The functions come in five families, as ARP › BLACK lays them out: **BREAK**, 
 | R8 · R16 · R32 | Roll the break on the grid (a quick tap still plays one roll). What rolls, BREAK, KICK or BOTH, is MIX › ROUTING K4 | RATE: 3/8, 1/4, 3/16, 1/8, 3/32, 1/16, 1/32, 1/64, triplets | START: NOW, NEXT GRID (the next 16th: the start), NEXT 1/8, NEXT BEAT | (DRUM FLT) | DECAY: DOWN (each repeat quieter) or UP (a swell) |
 | REV | Reverse | Speed | | | LATCH |
 | FRZ | Freeze: the slice playing loops | LENGTH: the slice, 1/2, 1/4, 1/8 | PITCH ±12 | | LATCH |
-| HLF | Half speed: the break crawls on from where it is, back on the beat when let go | Speed | MASTER TEMPO: pitch kept or dropped | | LATCH |
-| VNL | VINYL BREAK: the record slows to a stop and spins back up when let go; a Technics platter on the screen | THRU: the break, the kick or both (they slow together) | LATCH | STOP (beats) | SPIN UP |
+| HLF | Half speed: the break crawls on from where it is, back on the beat when let go. Below x0.25 it is STRETCH: the sound all but held still, its pitch always kept | SPEED: x0.75 to x0.25, then 1/8, 1/16, 1/32 | MASTER TEMPO: pitch kept or dropped | | LATCH |
+| VNL | VINYL BREAK: the record slows to a stop and spins back up when let go; a Technics platter on the screen | MODE: KICK, BREAK or BOTH (what stops; they slow together), far right SCRATCH | LATCH | STOP (beats) | SPIN UP |
+| VNL, MODE SCRATCH | The slice playing scratched in time, the break running on silent underneath, on the beat when let go. A white key with it: another slice | MODE | LATCH | MOVE: BABY (to and fro), CHIRP, TRANS (chopped), CUT (the push alone), HAND (ALGORITHM turns the record) | RATE: 1/2, 1/4, 1/8, 1/8T, 1/16 |
 | GAT | Gate: the break chopped in time | RATE | LENGTH | | LATCH |
 | RND | Random slices | Amount | Random pitch | | LATCH |
 | FLT | Filter throw: the DJ filter sweeps to its target while held | TARGET: low-pass left, high-pass right | RESO | SPEED | THRU: BREAK, DRUMS, BOTH |

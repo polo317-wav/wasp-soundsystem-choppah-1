@@ -184,6 +184,54 @@ static void test_peaks(void)
     CHECK(n == 16u, "the picture shows the 16 bursts (%u)", n);
     CHECK(vox_peaks(lo, hi, 0u) == 0u, "no columns: nothing");
 }
+static void test_scratch(void)           /* (26 Dec 2026) under it the sequence runs on; each kind sounds; a key's slice */
+{
+    static float a[2][400][N];
+    uint32_t m, run, i, j;
+    for (m = 0; m < BRK_SCRS; m++) {
+        float diff = 0.0f, d = 0.0f, pk = 0.0f;
+        for (run = 0; run < 2u; run++) {
+            fresh();
+            brk_scratch(8u | m | 2u << 4);
+            playing = 1;
+            for (i = 0; i < 400u; i++) {
+                if (i == 80u)
+                    vox_pads(run << PAD_TAPESTOP);
+                if (i == 280u)
+                    vox_pads(0u);
+                if (m == SCR_HAND && i % 8u == 0u)
+                    brk_scratch_jog(i / 8u % 4u < 2u ? 2 : -2);
+                if (i == 160u && run)
+                    CHECK(vox_slice() >= 0, "scratch %u: its slice for the screen", m);
+                render(1u);
+                memcpy(a[run][i], x, sizeof x);
+            }
+        }
+        for (i = 82u; i < 400u; i++)
+            for (j = 1; j < N; j++) {
+                float o = fabsf(a[1][i][j] - a[0][i][j]);
+                if (i > 281u)
+                    diff = o > diff ? o : diff;
+                else if (i < 280u) {
+                    pk = fabsf(a[1][i][j]) > pk ? fabsf(a[1][i][j]) : pk;
+                    o = fabsf(a[1][i][j] - a[1][i][j - 1]);
+                    d = o > d ? o : d;
+                }
+            }
+        CHECK(diff < 1e-5f, "scratch %u let go: the voice as if never held (%.6f off)", m, diff);
+        CHECK(pk > 0.1f && d < 0.3f, "scratch %u: sounds (%.2f), no jump (%.3f; the bursts' own cuts 0.24)", m, pk, d);
+    }
+    fresh();
+    brk_scratch(8u);
+    vox_pads(1u << PAD_TAPESTOP);
+    render(2u);
+    vox_key(5, 1);
+    render(40u);
+    CHECK(vox_slice() == 5 && peak > 0.1f, "scratch, stopped: the key's slice (%d, %.2f)", (int)vox_slice(), peak);
+    vox_key(5, 0);
+    vox_pads(0u);
+    brk_scratch(0u);
+}
 static void test_random(void)            /* every knob, pad and key at random, voices changed as they play */
 {
     static brk_padset_t p;
@@ -192,7 +240,7 @@ static void test_random(void)            /* every knob, pad and key at random, v
     bad = 0;
     for (b = 0; b < 60000u; b++) {
         if (!rnd(12u))
-            switch (rnd(9u)) {
+            switch (rnd(11u)) {
             case 0: playing ^= 1; break;
             case 1: vox_key((int32_t)rnd(16u), 1); break;
             case 2: vox_key((int32_t)rnd(16u), 0); break;
@@ -201,6 +249,8 @@ static void test_random(void)            /* every knob, pad and key at random, v
             case 5: vox_fx(rnd(7u), (float)rnd(101u) * 0.01f, (float)rnd(201u) * 0.01f - 1.0f, (float)rnd(101u) * 0.01f); break;
             case 6: vox_filter(rnd(VF_N + 1u), (float)rnd(201u) * 0.01f - 1.0f); break;
             case 7: bpm = 40.0f + (float)rnd(260u); break;
+            case 8: brk_scratch(rnd(3u) ? 8u | rnd(8u) | rnd(8u) << 4 : 0u); break;
+            case 9: brk_scratch_jog((int32_t)rnd(21u) - 10); break;
             default:
                 if (!rnd(3u))
                     set();
@@ -360,6 +410,7 @@ int main(void)
     test_peaks();
     test_lane();
     test_move();
+    test_scratch();
     test_random();
     printf("%d of %d checks passed\n", checks - fails, checks);
     return fails ? 1 : 0;

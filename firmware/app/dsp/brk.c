@@ -38,6 +38,8 @@ static volatile uint8_t p_bdbl;            /* (13 Dec 2026) the break
 static uint8_t dbl_p;                    /* (DOUBLE: 1 while the 16th's second step waits: on at to_next <= step_in_len) */
 static uint8_t dbl_h;                    /* (DOUBLE: 1 during that second step) */
 static volatile int p_vinyl = 1;         /* UPSTREAM: the VINYL BREAK pad slows the break (0: the drums alone) */
+static volatile uint32_t p_scr;          /* WASP: SCRATCH (brk_scratch) */
+static volatile int32_t p_jog;           /* (HAND's detents, counted) */
 static volatile float p_gate = 1.0f;     /* how much of each of the loop's slices sounds */
 static volatile float p_snap = 0.5f;     /* where a key pressed while playing begins: slices (0 at once) */
 static volatile float p_grain = 1323.0f; /* its grains, samples (30 ms) */
@@ -1493,6 +1495,7 @@ static void role_gains(const brk_break_t *b)   /* (once a block) */
         rg_prx[j] = ds_mode < 4u || (rg_bb && !(r >> BRK_ROLE_SNARE & 1u)) ? rg_pr[j] : 0.0f;
     }
 }
+static float r_grain = 1323.0f;          /* (WASP: this block's grain) */
 static float voice_tick(const brk_break_t *b, voice_t *o, float inc, float pf)   /* (18 Dec 2026: an active voice's
                                           * sample, its sums the caller's, voice_sum: no call for a voice silent, the
                                           * sums in registers, the same values in the same order) */
@@ -1501,7 +1504,7 @@ static float voice_tick(const brk_break_t *b, voice_t *o, float inc, float pf)  
     if (pf > 0.9999f && pf < 1.0001f)
         x = hermite(b, o->pos);
     else {
-        float g = p_grain, half = 0.5f * g, ph0 = o->g_age / g, ph1 = ph0 + 0.5f, step = inc * pf * o->dir;
+        float g = r_grain, half = 0.5f * g, ph0 = o->g_age / g, ph1 = ph0 + 0.5f, step = inc * pf * o->dir;
         float w0, w1, age;
         if (ph1 >= 1.0f)
             ph1 -= 1.0f;
@@ -1578,12 +1581,67 @@ static inline __attribute__((always_inline)) void voice_sum(const voice_t *o, fl
     *va += x * o->verb;
 }
 
+/* WASP: SCRATCH (brk.h) */
+const float BRK_SCR_16[BRK_SCR_RATES] = {2.0f, 1.0f, 4.0f, 8.0f, 4.0f / 3.0f};
+BRK_COLD void brk_scratch(uint32_t m) { p_scr = m; }
+uint32_t brk_scratch_mode(void) { return p_scr; }
+BRK_COLD void brk_scratch_jog(int32_t d) { p_jog += d; }
+BRK_COLD void brk_scr_block(brk_scr_t *s, uint32_t m, float pos16, float steplen, int first)
+{
+    float c = BRK_SCR_16[(m >> 4) % BRK_SCR_RATES], t = pos16 < 0.0f ? s->ph : pos16 / c, e;
+    int32_t j = p_jog;
+    t -= (float)(int32_t)t;
+    if (first) {
+        s->ph = pos16 < 0.0f ? 0.0f : t;
+        s->at = s->to = s->g = 0.0f;
+        s->jog = j;
+    }
+    s->to = brk_clampf(s->to + (float)(j - s->jog) * 0.5f, -16.0f, 48.0f);
+    s->jog = j;
+    e = pos16 < 0.0f || (m & 7u) == SCR_HAND ? 0.0f : t - s->ph;   /* (eased onto the grid, never a jump, never back) */
+    e -= e > 0.5f ? 1.0f : e < -0.5f ? -1.0f : 0.0f;
+    s->dph = (1.0f + brk_clampf(e * 8.0f, -0.5f, 0.5f)) / (c * steplen);
+}
+float brk_scr_tick(brk_scr_t *s, uint32_t m, float *g)
+{
+    float p = s->ph, t = p < 0.5f ? 2.0f * p : 2.0f - 2.0f * p;
+    m &= 7u;
+    if (m == SCR_HAND) {                 /* the hand: after the knob, slowing as it comes there, twice the break's speed at
+                                          * most; still, no sound */
+        float d = brk_clampf((s->to - s->at) * 0.0005f, -4.0f * s->dph, 4.0f * s->dph);
+        s->at += d;
+        t = (d < 0.0f ? -d : d) * 4.0f / s->dph;
+        *g = t > 1.0f ? 1.0f : t;
+        return s->at;
+    }
+    s->ph += s->dph;
+    if (s->ph >= 1.0f)
+        s->ph -= 1.0f;
+    *g = m == SCR_CHIRP ? (float)(t < 0.72f) : m == SCR_TRANS ? (float)!((uint32_t)(p * 16.0f) & 1u)
+         : m == SCR_CUT ? (float)(p < 0.5f) : 1.0f;
+    return t * t * (3.0f - 2.0f * t);
+}
+static uint32_t scr_m;                   /* (its mode, kept as it fades out) */
+static brk_scr_t scr_s;                  /* the break's hand; the slice under it, the one asked; where, how far a push goes;
+                                          * the loop faded into it, 0..1; the place, for the screen */
+static int32_t scr_sl, scr_nx;
+static float scr_x, scr_l, scr_amp;
+volatile float brk_scr_pos;
+static uint8_t scr_was;
+
 static const brk_break_t *swap_now(void);
+/* the break's speed (its samples a sample) at the tempo; what KEEP PITCH reads the grains by to undo the tempo in it */
+static float run_ratio(const brk_break_t *b, float *unt)
+{
+    float t = brk_tempo_k(b) * (p_bhalf ? 0.5f : p_bdbl ? 2.0f : 1.0f);
+    *unt = p_keep == 2 ? 1.0f / t : 1.0f;
+    return (float)b->rate / (float)BRK_SR * t;
+}
 void brk_render(float *out, uint32_t n)
 {
     const brk_break_t *b = brk_now;
     uint32_t i, pads = p_pads;
-    float sl = step_len(), inc, pf, half, hmt, ratio, sw = brk_clampf(p_swing, 0.5f, 0.75f);
+    float sl = step_len(), inc, pf, half, hmt, ratio, unt, sw = brk_clampf(p_swing, 0.5f, 0.75f);
     float bsl = p_bhalf ? 2.0f * sl : p_bdbl ? 0.5f * sl : sl;   /* (a 16th of the break: two of the tempo's at half time) */
     float sk_po = -1.0f;                 /* (16 Dec 2026: the glide's swap on this step: the voice playing's place in the old
                                           * loop, 0..1: carry_twin) */
@@ -1650,6 +1708,7 @@ void brk_render(float *out, uint32_t n)
         if (e.down) {                    /* playing: quantised, the next snap point; stopped: now */
             lane_t *k = lane_for(b, e.slice);
             held_mask |= 1u << e.slice;
+            scr_nx = e.slice;            /* (WASP: under the hand, SCRATCH held) */
             key_press(k, b, e.slice, playing, bsl);
         } else {
             uint32_t j;
@@ -1683,12 +1742,32 @@ void brk_render(float *out, uint32_t n)
         pads_changed(b, pads, sl);
     if (roll_pad >= 0 && roll_slice >= 0)    /* the settings, followed while the pads are held */
         roll_len = ROLL_STEPS[p_ps.roll_div[roll_pad] % BRK_ROLL_DIVS] * sl;
-    half = (pads >> PAD_HALF) & 1u ? brk_clampf(p_ps.half_speed, 0.25f, 0.75f) : 1.0f;
-    hmt = p_half_mt ? 1.0f / half : 1.0f;   /* UPSTREAM: HALF SPEED's master tempo, the grains read as fast
+    half = (pads >> PAD_HALF) & 1u ? brk_clampf(p_ps.half_speed, 0.03f, 0.75f) : 1.0f;
+    r_grain = p_grain * (half < BRK_STRETCH ? 2.0f : 1.0f);   /* (WASP: STRETCH's grains twice as long: less buzz) */
+    hmt = p_half_mt || half < BRK_STRETCH ? 1.0f / half : 1.0f;   /* UPSTREAM: HALF SPEED's master tempo, the grains read as fast
                                           * as before: the break slower, its pitch kept (off: an octave down) */
     if ((pads >> PAD_REVERSE) & 1u)
         half *= brk_clampf(p_ps.rev_speed, 0.5f, 2.0f);
-    ratio = (float)b->rate / (float)BRK_SR * brk_tempo_k(b) * (p_bhalf ? 0.5f : p_bdbl ? 2.0f : 1.0f);
+    ratio = run_ratio(b, &unt);
+    {                                    /* WASP: SCRATCH held: this block's hand */
+        uint32_t m = (pads >> PAD_TAPESTOP) & 1u ? p_scr : 0u;
+        if (m) {
+            float p16 = -1.0f;
+            if (playing && steps_total) {
+                uint32_t q = steps_total - 1u - pat_org;
+                p16 = (float)(q & 15u) + brk_clampf(1.0f - to_next / (2.0f * sl * (q & 1u ? 1.0f - sw : sw)), 0.0f, 1.0f);
+            }
+            if (!scr_was) {
+                scr_nx = K0->slice >= 0 ? K0->slice : v[cur].slice >= 0 ? v[cur].slice : 0;
+                scr_sl = -1;
+            }
+            brk_scr_block(&scr_s, m, p16, sl, !scr_was);
+            scr_l = 0.5f * BRK_SCR_16[(m >> 4) % BRK_SCR_RATES] * sl * ratio * unt * brk_exp2f(p_pitch * (1.0f / 12.0f));
+        }
+        scr_was = m != 0u;
+        if (m)
+            scr_m = m;
+    }
     for (i = 0; i < n; i++) {
         float acc = 0.0f, ea = 0.0f, va = 0.0f, pa = 0.0f, g;
         if (playing) {
@@ -1708,15 +1787,13 @@ void brk_render(float *out, uint32_t n)
                 if (p_swap && (!p_bhalf || !((steps_total - pat_org) & 1u))) {   /* a break waiting: in on this step
                                           * (the main loop asks at a bar's end) */
                     b = swap_now();
-                    ratio = (float)b->rate / (float)BRK_SR * brk_tempo_k(b) *
-                            (p_bhalf ? 0.5f : p_bdbl ? 2.0f : 1.0f);
+                    ratio = run_ratio(b, &unt);
                 }
                 if (p_swap_loop && (!p_bhalf || !((steps_total - pat_org) & 1u)) &&
                     ((uint32_t)(step + 1)) % loop_steps(b) == 0u) {   /* (the loop's first step: the next break in,
                                           * the voices carried over) */
                     b = swap_keep(&sk_po);
-                    ratio = (float)b->rate / (float)BRK_SR * brk_tempo_k(b) *
-                            (p_bhalf ? 0.5f : p_bdbl ? 2.0f : 1.0f);
+                    ratio = run_ratio(b, &unt);
                 }
                 hs_new = 0u;
                 if (!p_bhalf || !((steps_total - pat_org) & 1u))
@@ -1827,7 +1904,7 @@ void brk_render(float *out, uint32_t n)
             }
         }
         /* tape stop: stop_beats down to nothing, spin_steps back up */
-        if ((pads_now >> PAD_TAPESTOP) & 1u) {
+        if (((pads_now >> PAD_TAPESTOP) & 1u) && !p_scr) {
             tape -= 1.0f / (brk_clampf(p_ps.stop_beats, 0.25f, 16.0f) * 4.0f * sl);
             if (tape < 0.0f)
                 tape = 0.0f;
@@ -1859,7 +1936,7 @@ void brk_render(float *out, uint32_t n)
                 inc *= pf;
                 pf = 1.0f;
             }
-            pf *= hmt;
+            pf *= hmt * unt;
         }
         if (v[0].active)
             voice_sum(&v[0], voice_tick(b, &v[0], inc, pf), &acc, &ea, &va, &pa);
@@ -1871,10 +1948,36 @@ void brk_render(float *out, uint32_t n)
                 linc *= lpf;
                 lpf = 1.0f;
             }
+            lpf *= unt;
             if (lv[0].active)
                 voice_sum(&lv[0], voice_tick(b, &lv[0], linc, lpf), &acc, &ea, &va, &pa);
             if (lv[1].active)
                 voice_sum(&lv[1], voice_tick(b, &lv[1], linc, lpf), &acc, &ea, &va, &pa);
+        }
+        if (scr_was || scr_amp > 0.0f) { /* WASP: SCRATCH, over the loop */
+            float gt, at = brk_scr_tick(&scr_s, scr_m, &gt), x, k, len = (float)b->len;
+            if (scr_sl != scr_nx) {      /* (another slice: the fader shut first, so nothing clicks) */
+                gt = 0.0f;
+                if (scr_s.g < 0.02f) {
+                    scr_sl = scr_nx = (uint32_t)scr_nx < b->nslices ? scr_nx : 0;
+                    scr_x = (float)b->slice[scr_sl] - 0.12f * scr_l;   /* (from a little before it: its attack at speed) */
+                }
+            }
+            scr_s.g += (gt - scr_s.g) * 0.03f;
+            scr_amp += scr_was ? 1.0f / 96.0f : -1.0f / 96.0f;
+            scr_amp = brk_clampf(scr_amp, 0.0f, 1.0f);
+            x = scr_x + at * scr_l;
+            while (x >= len)
+                x -= len;
+            while (x < 0.0f)
+                x += len;
+            x = hermite_call(b, x) * scr_s.g;
+            k = 1.0f - scr_amp;
+            acc = acc * k + x * scr_amp;
+            ea *= k;
+            va *= k;
+            pa *= k;
+            brk_scr_pos = at;
         }
         /* the gate pad: open for gate_len of each 1/8, 1/16 or 1/32 */
         g = 1.0f;
@@ -1978,6 +2081,8 @@ BRK_COLD void brk_init(void)
     p_playing = 0;
     to_next = 0.0f;
     tape = gate_amp = 1.0f;
+    scr_amp = 0.0f;
+    scr_was = 0u;
     roll_slice = -1;
     roll_arm = roll_tap = 0u;
     roll_pad = -1;
@@ -2194,7 +2299,7 @@ BRK_COLD void brk_vinyl(int on) { p_vinyl = on != 0; }
 BRK_COLD void brk_pitch_mode(int keep_length, float grain_ms)
 {
     p_grain = brk_clampf(grain_ms, 10.0f, 80.0f) * ((float)BRK_SR / 1000.0f);
-    p_keep = keep_length != 0;
+    p_keep = keep_length;
 }
 BRK_COLD void brk_split_disp(int on, uint32_t mask, float lv) { p_spon = (uint8_t)(on != 0); p_spm = mask; p_splv = lv; }
 BRK_COLD void brk_swing(float s) { p_swing = brk_clampf(s, 0.5f, 0.75f); }

@@ -133,7 +133,7 @@ static void global_value(int i, char *t)
     }
     if (ui.gpage) {                      /* the pitch: speed or keep length, the grains */
         if (i == 0)
-            text_cat(t, pitch_keeps() ? "KEEP LEN" : "SPEED");
+            text_cat(t, pitch_mode() == 1u ? "KEEP LEN" : PITCH_NAME[pitch_mode()]);
         else if (i == 1) {
             int_text(set.grain_ms ? set.grain_ms : 30, t);
             text_cat(t, " MS");
@@ -332,7 +332,7 @@ static void global_turn(int i, int32_t d)
     }
     if (ui.gpage) {
         if (i == 0)
-            set.pitch_keep = d > 0 ? 1u : 2u;   /* right KEEP LENGTH, left SPEED */
+            set.pitch_keep = "\2\1\3"[clamp((int32_t)pitch_mode() + (d > 0 ? 1 : -1), 0, 2)];   /* SPEED, KEEP LENGTH, KEEP PITCH */
         else if (i == 1)
             set.grain_ms = (uint8_t)clamp((int32_t)(set.grain_ms ? set.grain_ms : 30u) + d * 5, 10, 80);
         else if (i == 2)
@@ -340,8 +340,8 @@ static void global_turn(int i, int32_t d)
         else                             /* (UPSTREAM: K4 the break's LEVEL) */
             set.brk_level = (uint8_t)clamp((int32_t)set.brk_level + d * 2, 0, 100);
         global_value(i, t);
-        app_say(i == 0 ? "PITCH" : i == 1 ? "GRAIN" : i == 2 ? "SNAP" : "BREAK LEVEL", i == 0 && pitch_keeps()
-                ? "KEEP LENGTH" : i == 2 ? SNAP_NAME[snap_index()] : t);
+        app_say(i == 0 ? "PITCH" : i == 1 ? "GRAIN" : i == 2 ? "SNAP" : "BREAK LEVEL", i == 0
+                ? PITCH_NAME[pitch_mode()] : i == 2 ? SNAP_NAME[snap_index()] : t);
         changed();
         return;
     }
@@ -751,8 +751,8 @@ static void draw_global(const brk_status_t *st)
                                           * compiler drops the CUSTOM's text MIDI page below from it) */
         cv_begin(240, 52, C_BLACK);
         cv_text(6, 2, &FONT_T, "PITCH", C_GRAY);
-        cv_text(96, 2, &FONT_T, pitch_keeps() ? "KEEP LENGTH" : "SPEED", C_HI);
-        cv_text(96, 16, &FONT_XS, pitch_keeps() ? "SLICES KEEP LENGTH" : "PITCH CHANGES LENGTH", C_DIM);
+        cv_text(96, 2, &FONT_T, PITCH_NAME[pitch_mode()], C_HI);
+        cv_text(96, 16, &FONT_XS, pitch_mode() > 1u ? "SAME PITCH AT ANY BPM" : pitch_mode() ? "SLICES KEEP LENGTH" : "PITCH CHANGES LENGTH", C_DIM);
         cv_text(6, 30, &FONT_T, "NOW", C_GRAY);
         t[0] = set.pitch > 0 ? '+' : 0;
         t[1] = 0;
@@ -764,7 +764,7 @@ static void draw_global(const brk_status_t *st)
         cv_text(6, 2, &FONT_T, "GRAIN", C_GRAY);
         int_text(set.grain_ms ? set.grain_ms : 30, t);
         text_cat(t, " MS");
-        cv_text(96, 2, &FONT_T, t, pitch_keeps() ? C_WHITE : C_DIM);
+        cv_text(96, 2, &FONT_T, t, pitch_mode() ? C_WHITE : C_DIM);
         cv_text(96, 14, &FONT_XS, "LOWER: TIGHTER HITS", C_DIM);
         cv_text(6, 30, &FONT_T, "SNAP", C_GRAY);   /* where a key lands, and what that is in this break */
         t[0] = 0;

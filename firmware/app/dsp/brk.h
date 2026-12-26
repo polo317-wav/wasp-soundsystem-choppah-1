@@ -85,7 +85,7 @@ typedef struct {
     float roll_pitch;                    /* -12..+12 semitones a repeat (the sum held to +-36) */
     float rev_speed;                     /* 0.5..2 */
     float frz_pitch;                     /* -12..+12 semitones */
-    float half_speed;                    /* 0.25..0.75 */
+    float half_speed;                    /* 0.25..0.75; WASP: STRETCH 1/8, 1/16, 1/32 */
     float stop_beats;                    /* tape stop: 0.25..16 beats down (UPSTREAM: 4 bars) */
     float spin_steps;                    /* and 0.25..8 16ths back up */
     float gate_len;                      /* 0.1..0.9 of each gate */
@@ -96,6 +96,24 @@ typedef struct {
 enum { BRK_RS_GRID, BRK_RS_NOW, BRK_RS_8TH, BRK_RS_BEAT, BRK_RS_N };   /* (NEXT GRID: the next 16th, as ever; NOW: at
                                           * once, from where the break is; NEXT 1/8, NEXT BEAT: the next 8th / beat of the
                                           * break's own grid) */
+/* WASP (26 Dec 2026, DJ Poloch 23): SCRATCH, the VINYL BREAK key's other mode: a slice under the hand, pushed and pulled in
+ * time over its start (white keys pick it), the loop running on silent underneath, so letting go lands on the beat.
+ * BABY: to and fro, the fader open; CHIRP: the fader shut round the turn; TRANS: chopped, eight to the cycle; CUT: the
+ * push alone; HAND: ALGORITHM moves the record. A cycle lasts BRK_SCR_16 16ths, on the grid; at its middle the record is
+ * as far on as the break runs in half a cycle, so the pitch is the break's own (1.5 times it at the fastest) */
+enum { SCR_BABY, SCR_CHIRP, SCR_TRANS, SCR_CUT, SCR_HAND, BRK_SCRS };
+#define BRK_SCR_RATES 5u
+extern const float BRK_SCR_16[BRK_SCR_RATES];
+typedef struct { float ph, dph, at, to, g; int32_t jog; } brk_scr_t;   /* (the break's, the voice's: vox.c) */
+void brk_scratch(uint32_t m);            /* main loop: 0 the tape stop, else 8 | SCR_* | rate << 4 */
+uint32_t brk_scratch_mode(void);
+void brk_scratch_jog(int32_t d);         /* (HAND: detents) */
+/* render: a block begins (pos16: the 16ths so far, < 0 stopped; first: pressed now); a sample: the record's place (0 the
+ * slice's start .. 1 half a cycle on), the fader wanted in *g */
+void brk_scr_block(brk_scr_t *s, uint32_t m, float pos16, float steplen, int first);
+float brk_scr_tick(brk_scr_t *s, uint32_t m, float *g);
+extern volatile float brk_scr_pos;       /* (the place last heard, the break's or the voice's: the platter's) */
+#define BRK_STRETCH 0.2f                 /* (HALF SPEED under this is STRETCH: 1/8, 1/16, 1/32, the pitch always kept) */
 extern const char *const BRK_ROLL_DIV_NAME[BRK_ROLL_DIVS];
 extern const uint8_t BRK_ROLL_ORDER[BRK_ROLL_DIVS];   /* 3/8 1/4 3/16 1/8 3/32 1/16 1/32 1/64, the triplets */
 
@@ -209,7 +227,8 @@ void brk_pitch(float semitones);         /* -24..+24, on top of the tempo's repi
  * run at the tempo's speed and two overlapping grains of grain_ms (10..80) read them at the pitch, so a slice keeps
  * its length. Applies to every pitch in semitones (OCT, steps, a key's, the roll's and the freeze's); the tempo's
  * repitch, HALF, REVERSE's speed and the tape stop stay speed */
-void brk_pitch_mode(int keep_length, float grain_ms);
+void brk_pitch_mode(int keep_length, float grain_ms);   /* (WASP, 26 Dec 2026: 2 KEEP PITCH, KEEP LENGTH whose
+                                          * grains run at the break's own speed: the same pitch at any tempo) */
 void brk_half_master(int on);            /* UPSTREAM: HALF SPEED keeps the pitch (1, the start) or drops it */
 /* UPSTREAM: the VINYL BREAK pad (PAD_TAPESTOP) slows the break (1, the start), or not (0: the drums alone, the
  * app's kick_speed / perc_speed; the status's tape still runs) */

@@ -84,7 +84,8 @@ typedef struct {
     uint8_t clk_out;                     /* MIDI clock out: 0 off, 1 on (24 a beat while playing, start / stop) */
     uint8_t ble_off;                     /* Bluetooth MIDI: 0 on (the default), 1 off */
     uint8_t midi_to;                     /* where MIDI goes: 0 USB and Bluetooth, 1 USB, 2 Bluetooth */
-    uint8_t pitch_keep;                  /* pitch: 1 KEEP LENGTH (granular; the default), 2 SPEED (repitch) */
+    uint8_t pitch_keep;                  /* pitch: 1 KEEP LENGTH (granular; the default), 2 SPEED (repitch), 3 KEEP PITCH
+                                          * (WASP: the tempo leaves it alone too) */
     uint8_t grain_ms;                    /* its grains, 10..80 ms */
     uint8_t gate;                        /* how much of each slice sounds, 5..100 % (100: off) */
     uint8_t snap;                        /* where a key lands while playing: SNAP_SL index + 1 */
@@ -128,8 +129,9 @@ typedef struct {
                                           * the overlays), 2 KICK (the overlays on the kick alone) */
     /* (appended: UPSTREAM's MORE page; 0, older saves: off) */
     uint8_t auto_save;                   /* K2 AUTO SAVE: 1, a minute after a change, saved once stopped */
-    uint8_t vinyl;                       /* the VINYL BREAK key's THRU (K3): 0 BOTH (older saves too), 1 BREAK, 2 KICK
-                                          * (the kick, the snare and the hat) */
+    uint8_t vinyl;                       /* the VINYL BREAK key's MODE (K1): bits 0-1 what stops, 0 BOTH (older saves
+                                          * too), 1 BREAK, 2 KICK (the kick, the snare and the hat); 3 SCRATCH (WASP), its
+                                          * MOVE in bits 2-4 (SCR_*), its RATE in bits 5-7 (BRK_SCR_16) */
     uint8_t kslot;                       /* the kick memory playing, 0..19 (KICK 1..20, 0.9.2): set.kick is it */
     uint8_t duck;                        /* UPSTREAM (crossbreed): DUCK, the break down under each kick, 0 off .. 100
                                           * (SEL + K1) */
@@ -1887,7 +1889,9 @@ static void settings_defaults(void)
     }
 }
 
-static int pitch_keeps(void) { return set.pitch_keep != 2u; }   /* KEEP LENGTH unless SPEED was chosen */
+static uint32_t pitch_mode(void) { return set.pitch_keep == 2u ? 0u : set.pitch_keep == 3u ? 2u : 1u; }   /* 0 SPEED, 1
+                                          * KEEP LENGTH (unless another was chosen), 2 KEEP PITCH */
+static const char *const PITCH_NAME[3] = {"SPEED", "KEEP LENGTH", "KEEP PITCH"};
 
 /* the snap: where a white key pressed while playing lands, in slices (GLOBAL, second half, K3) */
 #define SNAPS 7u
@@ -2081,9 +2085,10 @@ static void settings_apply(void)
     fx_apply();
     set.pads.roll_pitch = 0.0f;          /* UPSTREAM: the rolls' pitch gone (an older save's: off) */
     brk_padset(&set.pads);
-    brk_pitch_mode(pitch_keeps(), (float)(set.grain_ms ? set.grain_ms : 30u));
+    brk_pitch_mode((int)pitch_mode(), (float)(set.grain_ms ? set.grain_ms : 30u));
     brk_half_master(!(set.half_mt_off & 1u));
-    brk_vinyl((set.vinyl & 3u) != 2u);
+    brk_vinyl((set.vinyl & 3u) < 2u);
+    brk_scratch((set.vinyl & 3u) == 3u ? 8u | (set.vinyl >> 2 & 7u) % BRK_SCRS | (uint32_t)(set.vinyl >> 5) << 4 : 0u);
     brk_gate((float)(set.gate ? set.gate : 100u) * 0.01f);
     brk_snap(SNAP_SL[snap_index()]);
     kick_apply();
@@ -5043,7 +5048,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     static int32_t half_due = -1;        /* the roll's 32nd between two steps: samples from this block's start */
     static float crash;                  /* the drop's crash, its level */
     static uint8_t gap_now;              /* UPSTREAM: the GAP before the drop: silent now */
-    int vin = (set.vinyl & 3u) != 1u;    /* (THRU BOTH or KICK: the drums slow too) */
+    int vin = !(set.vinyl & 1u);         /* (THRU BOTH or KICK: the drums slow too) */
     uint32_t mb = arp_mask(1u), mk = arp_mask(2u);   /* (0.9.50, UPSTREAM: each ARP effect its own THRU: the
                                           * break's, the kick's, the rest on the whole mix) */
     int kick_dry = (mb | mk) != 0u;      /* the kick apart from the chain (as the ARP's THRU BREAK or KICK was) */

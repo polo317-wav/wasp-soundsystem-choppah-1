@@ -1,0 +1,34 @@
+# WASP (26 Dec 2026, DJ Poloch 23): STRETCH: HALF SPEED (CHOPPAH's 6th key), its K1 on below x0.25: 1/8, 1/16, 1/32
+#   app/build/host/wasp-chopper_host tests/scenarios/stretch.txt app/build/scenarios
+wait 4200
+tap ARP
+wait 200
+turn SELECT 1 10
+wait 200
+turn K1 -1 10
+wait 200
+expect bk_pre 0
+tap HOME
+wait 200
+tap PLAY
+wait 500
+key b5 down
+wait 100
+turn K1 -5 10   # (x0.50 to x0.25)
+wait 200
+shot str_quarter.png
+turn K1 -1 200   # (1/8, 1/16, 1/32, and there it stays)
+wait 100
+shot str_8.png
+turn K1 -3 200
+wav str_32.wav
+peakreset
+wait 2000
+expect peak_db_min -40
+wavstop
+shot str_32.png
+turn K1 9 200   # (back up: x0.55 at the most, 1/16 1/8 x0.25 on)
+wait 300
+shot str_back.png
+key b5 up
+wait 300
